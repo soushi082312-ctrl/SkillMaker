@@ -69,4 +69,6 @@ void CheckCollision()
 {
 	ChceckMapPlayerCollision();
 	ChceckMapSlimeCollision();
+	
+	
 }

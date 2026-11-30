@@ -3,6 +3,7 @@
 #include "../../Animation/Animation.h"
 #include "../../Collision/Collision.h"
 
+#define SLIME_MAX (10)
 #define SLIME_WIDTH (32.0f)
 #define SLIME_HEIGHT (32.0f)
 #define SLIME_RADIUS (0.0f)
@@ -42,3 +43,5 @@ SlimeData GetSlime();
 
 void SlimeHitNormalBlockX(MapChipData mapChipData);
 void SlimeHitNormalBlockY(MapChipData mapChipData);
+
+void SlimeHitPlayer(int index);

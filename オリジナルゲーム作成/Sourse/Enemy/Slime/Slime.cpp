@@ -20,7 +20,7 @@ const SlimeAnimationParam SLIME_ANIM_PARAM[SLIME_ANIM_MAX] =
 
 #define SLIME_DEFAULT_POS_X (400.0f)
 #define SLIME_DEFAULT_POS_Y (824.0f)
-#define SLIME_MOVE_SPEED (4.0f)
+#define SLIME_MOVE_SPEED (1.0f)
 
 #define SLIME_GRAVITY (0.4f)
 
@@ -29,6 +29,8 @@ const SlimeAnimationParam SLIME_ANIM_PARAM[SLIME_ANIM_MAX] =
 #define SLIME_BOX_COLLISION_OFFSET_Y (20)
 #define SLIME_BOX_COLLISION_WIDTH (20)
 #define SLIME_BOX_COLLISION_HEIGHT (4)
+
+#define SLIME_HP (20)
 
 SlimeData g_SlimeData = { 0 };
 SlimeData g_PrevSlimeData = { 0 };
@@ -44,6 +46,8 @@ void InitSlime()
 	g_SlimeData.move.x = 0.0f;
 	g_SlimeData.move.y = 0.0f;
 	g_SlimeData.active = false;
+	g_SlimeData.handle = 0;
+	g_SlimeData.hp = 0;
 	g_SlimeData.slimeAnim = SLIME_ANIM_NONE;
 
 	for (int i = 0; i < SLIME_ANIM_MAX; i++)
@@ -70,6 +74,8 @@ void StartSlime()
 	g_SlimeData.boxCollision.width = SLIME_BOX_COLLISION_WIDTH;
 	g_SlimeData.boxCollision.height = SLIME_BOX_COLLISION_HEIGHT;
 
+	g_SlimeData.hp = SLIME_HP;
+
 	StartSlimeAnimation(SLIME_ANIM_IDLE);
 }
 
@@ -80,9 +86,20 @@ void StepSlime()
 		return;
 	}
 
+	if (g_SlimeData.isTurn)
+	{
+		g_SlimeData.move.x = SLIME_MOVE_SPEED;
+	}
+	else
+	{
+		g_SlimeData.move.x = -SLIME_MOVE_SPEED;
+	}
+
 	g_PrevSlimeData = g_SlimeData;
 
 	g_SlimeData.move.y += SLIME_GRAVITY;
+
+	StartSlimeAnimation(SLIME_ANIM_RUN);
 }
 
 void UpdateSlime()
@@ -95,6 +112,11 @@ void UpdateSlime()
 	g_SlimeData.pos.x += g_SlimeData.move.x;
 	g_SlimeData.pos.y += g_SlimeData.move.y;
 
+	if (g_SlimeData.hp <= 0)
+	{
+		g_SlimeData.active = false;
+	}
+
 	UpdateSlimeAnimation();
 }
 
@@ -106,7 +128,7 @@ void DrawSlime()
 
 	SlimeAnimationType animType = g_SlimeData.slimeAnim;
 	AnimationData* animData = &g_SlimeData.animation[animType];
-	DrawAnimation(animData, g_SlimeData.pos.x - camera.pos.x, g_SlimeData.pos.y - camera.pos.y, g_SlimeData.isTurn);
+	DrawAnimation(animData, g_SlimeData.pos.x - camera.pos.x, g_SlimeData.pos.y - camera.pos.y, !g_SlimeData.isTurn);
 }
 
 void FinSlime()
@@ -129,8 +151,7 @@ void SlimeHitNormalBlockX(MapChipData mapChipData)
 	const float POS_OFFSET = SLIME_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = SLIME_MAP_COLLISION_OFFSET * 2;
 
-	slime.isTurn = g_PrevSlimeData.isTurn;
-
+	
 	slime.pos.x = g_SlimeData.pos.x;
 	slime.pos.y = g_PrevSlimeData.pos.y;
 
@@ -142,10 +163,12 @@ void SlimeHitNormalBlockX(MapChipData mapChipData)
 		if (slime.move.x > 0.0f)
 		{
 			g_SlimeData.pos.x -= (x + w) - block->pos.x;
+			g_SlimeData.isTurn = false;
 		}
 		else if (slime.move.x < 0.0f)
 		{
 			g_SlimeData.pos.x += (block->pos.x + MAP_CHIP_WIDTH) - x;
+			g_SlimeData.isTurn = true;
 		}
 	}
 }
@@ -157,7 +180,7 @@ void SlimeHitNormalBlockY(MapChipData mapChipData)
 	const float POS_OFFSET = SLIME_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = SLIME_MAP_COLLISION_OFFSET * 2;
 
-	slime.isTurn = g_PrevSlimeData.isTurn;
+	
 
 	float x, y, w, h;
 	CalcBoxCollision(slime, x, y, w, h);
@@ -200,10 +223,23 @@ void UpdateSlimeAnimation()
 
 void CalcBoxCollision(SlimeData slime, float& x, float& y, float& w, float& h)
 {
-	x = slime.isTurn ?
-		slime.pos.x + SLIME_WIDTH - slime.boxCollision.pos.x - slime.boxCollision.width :
-		slime.pos.x + slime.boxCollision.pos.x;
+//	x = slime.isTurn ?
+//		slime.pos.x + SLIME_WIDTH - slime.boxCollision.pos.x - slime.boxCollision.width :
+//		slime.pos.x + slime.boxCollision.pos.x;
+	x = slime.pos.x + slime.boxCollision.pos.x;
 	y = slime.pos.y + slime.boxCollision.pos.y;
 	w = slime.boxCollision.width;
 	h = slime.boxCollision.height;
+}
+
+void SlimeHitPlayer(int index)
+{
+	g_SlimeData.hp--;
+
+	if (g_SlimeData.hp <= 0)
+	{
+		g_SlimeData.active = false;
+
+		StartSlimeAnimation(SLIME_ANIM_DIE);
+	}
 }
