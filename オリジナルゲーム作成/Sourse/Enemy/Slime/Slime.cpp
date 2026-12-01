@@ -223,9 +223,6 @@ void UpdateSlimeAnimation()
 
 void CalcBoxCollision(SlimeData slime, float& x, float& y, float& w, float& h)
 {
-//	x = slime.isTurn ?
-//		slime.pos.x + SLIME_WIDTH - slime.boxCollision.pos.x - slime.boxCollision.width :
-//		slime.pos.x + slime.boxCollision.pos.x;
 	x = slime.pos.x + slime.boxCollision.pos.x;
 	y = slime.pos.y + slime.boxCollision.pos.y;
 	w = slime.boxCollision.width;

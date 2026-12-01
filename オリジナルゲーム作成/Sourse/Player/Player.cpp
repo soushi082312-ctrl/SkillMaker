@@ -17,9 +17,9 @@ struct PlayerAnimationParam
 const PlayerAnimationParam PLAYER_ANIM_PARAM[PLAYER_ANIM_MAX] =
 {
 	8, 1, 90, 76,
-	4, 8, 95, 76,
-	8, 1, 50, 76,
-	8, 1, 50, 76,
+	4, 8, 98, 76,
+	8, 1, 98, 76,
+	8, 1, 98, 76,
 	8, 1, 95, 76,
 	4, 10, 110, 76,
 	6, 8, 135, 76
@@ -39,10 +39,10 @@ const PlayerAnimationParam PLAYER_ANIM_PARAM[PLAYER_ANIM_MAX] =
 #define PLAYER_SKILL_OFFSET_Y (-3.0f)
 
 #define PLAYER_MAP_COLLISION_OFFSET (0.05f)
-#define PLAYER_BOX_COLLISION_OFFSET_X (24)
-#define PLAYER_BOX_COLLISION_OFFSET_Y (20)
-#define PLAYER_BOX_COLLISION_WIDTH (20)
-#define PLAYER_BOX_COLLISION_HEIGHT (44)
+#define PLAYER_BOX_COLLISION_OFFSET_X (36)
+#define PLAYER_BOX_COLLISION_OFFSET_Y (13)
+#define PLAYER_BOX_COLLISION_WIDTH (25)
+#define PLAYER_BOX_COLLISION_HEIGHT (49)
 
 #define SKILL_LIFE (120)
 #define SKILL_SPEED (20.0f)
@@ -172,7 +172,10 @@ void StepPlayer()
 
 	if (IsTriggerKey(KEY_SPACE))
 	{
-		g_PlayerData.move.y = -PLAYER_JUMP_POWER;
+		if (!g_PlayerData.isAir)
+		{
+			g_PlayerData.move.y = -PLAYER_JUMP_POWER;
+		}
 	}
 
 	if (IsTriggerKey(KEY_F) && !g_PlayerData.isAttack)
@@ -394,9 +397,8 @@ void UpdatePlayerAnimation()
 
 void CalcBoxCollision(PlayerData player, float& x, float& y, float& w, float& h)
 {
-	x = player.isTurn ?
-		player.pos.x + PLAYER_WIDTH - player.boxCollision.pos.x - player.boxCollision.width :
-		player.pos.x + player.boxCollision.pos.x;
+	
+	x =	player.pos.x + player.boxCollision.pos.x;
 	y = player.pos.y + player.boxCollision.pos.y;
 	w = player.boxCollision.width;
 	h = player.boxCollision.height;
