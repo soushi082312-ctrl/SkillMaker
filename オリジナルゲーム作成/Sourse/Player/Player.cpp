@@ -54,6 +54,8 @@ PlayerData g_PrevPlayerData = { 0 };
 static int g_SelectedSkill = 0;
 static int g_SkillHandle[6];
 
+bool IsShowDrawSelectSkill = false;
+
 void StartPlayerAnimation(PlayerAnimationType anim);
 void UpdatePlayerAnimation();
 void CalcBoxCollision(PlayerData player, float& x, float& y, float& w, float& h);
@@ -145,9 +147,14 @@ void StepPlayer()
 			}
 		}
 
-		DrawSelectSkill();
+		IsShowDrawSelectSkill = true;
+		
 
 		return;
+	}
+	else
+	{
+		IsShowDrawSelectSkill = false;
 	}
 
 	g_PlayerData.move.y += PLAYER_GRAVITY;
@@ -260,6 +267,10 @@ void DrawPlayer()
 	PlayerAnimationType animType = g_PlayerData.playAnim;
 	AnimationData* animData = &g_PlayerData.animation[animType];
 	DrawAnimation(animData, g_PlayerData.pos.x - camera.pos.x, g_PlayerData.pos.y - camera.pos.y, g_PlayerData.isTurn);
+	if (IsShowDrawSelectSkill)
+	{
+		DrawSelectSkill();
+	}
 }
 
 void FinPlayer()
@@ -406,9 +417,14 @@ void CalcBoxCollision(PlayerData player, float& x, float& y, float& w, float& h)
 
 void DrawSelectSkill()
 {
-	DrawString(700, 100, "スキル一覧", GetColor(255, 255, 255));
+	DrawExtendString(700, 100, 2, 2,"スキル一覧", GetColor(0, 0, 0));
 
 	DrawGraph(550, 200, g_SkillHandle[g_SelectedSkill], TRUE);
 
-	DrawString(650, 750, "← →：SELECT", GetColor(255, 255, 255));
+	DrawExtendString(650-2, 500-2, 3, 3, "← →：SELECT", GetColor(0, 0, 0));
+	DrawExtendString(650+2, 500-2, 3, 3, "← →：SELECT", GetColor(0, 0, 0));
+	DrawExtendString(650-2, 500+2, 3, 3, "← →：SELECT", GetColor(0, 0, 0));
+	DrawExtendString(650+2, 500+2, 3, 3, "← →：SELECT", GetColor(0, 0, 0));
+
+	DrawExtendString(650, 500, 3, 3, "← →：SELECT", GetColor(255, 0, 0));
 }

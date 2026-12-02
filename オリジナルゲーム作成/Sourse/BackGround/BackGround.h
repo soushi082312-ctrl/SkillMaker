@@ -14,5 +14,3 @@ void StepBackGround();
 void UpdateBackGround();
 void DrawBackGround();
 void FinBackGround();
-
-void SetBackGroundMove(float moveX, float moveY, BackGroundLayer layer);

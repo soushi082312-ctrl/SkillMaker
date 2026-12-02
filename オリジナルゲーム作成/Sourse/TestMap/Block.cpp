@@ -18,7 +18,10 @@ void InitBlock()
 
 void LoadBlock()
 {
-	g_BlockHandle[NORMAL_BLOCK] = LoadGraph("Data/TestMap/NormalBlock.png");
+	g_BlockHandle[NORMAL_BLOCK_L] = LoadGraph("Data/Map/草花咲く横長の地面タイルL.png");
+	g_BlockHandle[NORMAL_BLOCK_C] = LoadGraph("Data/Map/草花咲く横長の地面タイルC.png");
+	g_BlockHandle[NORMAL_BLOCK_R] = LoadGraph("Data/Map/草花咲く横長の地面タイルR.png");
+	g_BlockHandle[INVISIBLE_BLOCK] = LoadGraph("Data/Map/透明ブロック.png");
 }
 
 void StartBlock()
@@ -38,7 +41,7 @@ void DrawBlock()
 	{
 		if (block->active)
 		{
-			DrawGraph((int)(block->pos.x - camera.pos.x), (int)(block->pos.y - camera.pos.y), block->handle, TRUE);
+			DrawGraph((int)(block->pos.x - camera.pos.x), (int)(block->pos.y -8 - camera.pos.y), block->handle, TRUE);
 		}
 	}
 }

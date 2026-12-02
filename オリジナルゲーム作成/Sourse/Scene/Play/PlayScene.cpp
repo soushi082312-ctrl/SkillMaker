@@ -2,6 +2,7 @@
 #include "../../Scene/SceneManager.h"
 #include "../../TestMap/MapManager.h"
 #include "../../Player/Player.h"
+#include "../../BackGround/BackGround.h"
 #include "../../Enemy/EnemyManager.h"
 #include "../../BackGround/BackGround.h"
 #include "../../Skill/Skill.h"
@@ -10,6 +11,8 @@
 
 void InitPlayScene()
 {
+	InitBackGround();
+
 	InitPlayer();
 
 	InitEnemy();
@@ -23,6 +26,8 @@ void InitPlayScene()
 
 void LoadPlayScene()
 {
+	LoadBackGround("Data/Map/背景_平原.png", BACK_GROUND_LAYER_1);
+
     LoadPlayer();
 
 	LoadEnemy();
@@ -43,6 +48,8 @@ void StartPlayScene()
 
 void StepPlayScene()
 {
+	StepBackGround();
+
 	StepPlayer();
 
 	StepEnemy();
@@ -54,6 +61,8 @@ void StepPlayScene()
 
 void UpdatePlayScene()
 {
+	UpdateBackGround();
+
 	UpdatePlayer();
 
 	UpdateEnemy();
@@ -64,20 +73,24 @@ void UpdatePlayScene()
 }
 
 void DrawPlayScene()
-{
-	DrawPlayer();
+{	
+	DrawBackGround();
 
 	DrawEnemy();
 
-	DrawSkill();
-
 	DrawMap();
-
+   
+	DrawPlayer();
+	
+	DrawSkill();
+	
 	DrawCamera();
 }
 
 void FinPlayScene()
 {
+	FinBackGround();
+
 	FinMap();
 
 	FinPlayer();

@@ -52,7 +52,10 @@ void ChceckMapPlayerCollision()
 			MapChipData mapChipData = GetMapChipData(x, y);
 			switch (mapChipData.mapChip)
 			{
-			case NORMAL_BLOCK:
+			case NORMAL_BLOCK_L:
+			case NORMAL_BLOCK_C:
+			case NORMAL_BLOCK_R:
+			case INVISIBLE_BLOCK:
 				PlayerHitNormalBlockX(mapChipData);
 				break;
 			}
@@ -70,7 +73,10 @@ void ChceckMapPlayerCollision()
 			MapChipData mapChipData = GetMapChipData(x, y);
 			switch (mapChipData.mapChip)
 			{
-			case NORMAL_BLOCK:
+			case NORMAL_BLOCK_L:
+			case NORMAL_BLOCK_C:
+			case NORMAL_BLOCK_R:
+			case INVISIBLE_BLOCK:
 				PlayerHitNormalBlockY(mapChipData);
 				break;
 			}
@@ -100,7 +106,10 @@ void ChceckMapSlimeCollision()
 			MapChipData mapChipData = GetMapChipData(x, y);
 			switch (mapChipData.mapChip)
 			{
-			case NORMAL_BLOCK:
+			case NORMAL_BLOCK_L:
+			case NORMAL_BLOCK_C:
+			case NORMAL_BLOCK_R:
+			case INVISIBLE_BLOCK:
 				SlimeHitNormalBlockX(mapChipData);
 				break;
 			}
@@ -118,7 +127,10 @@ void ChceckMapSlimeCollision()
 			MapChipData mapChipData = GetMapChipData(x, y);
 			switch (mapChipData.mapChip)
 			{
-			case NORMAL_BLOCK:
+			case NORMAL_BLOCK_L:
+			case NORMAL_BLOCK_C:
+			case NORMAL_BLOCK_R:
+			case INVISIBLE_BLOCK:
 				SlimeHitNormalBlockY(mapChipData);
 				break;
 			}
