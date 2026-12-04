@@ -24,6 +24,7 @@ struct SlimeData
 	bool isAir;
 	int hp;
 	int handle;
+	int attack;
 	VECTOR pos;
 	VECTOR move;
 	AnimationData animation[SLIME_ANIM_MAX];

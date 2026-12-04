@@ -32,6 +32,8 @@ const SlimeAnimationParam SLIME_ANIM_PARAM[SLIME_ANIM_MAX] =
 
 #define SLIME_HP (20)
 
+#define SLIME_ATTACK_DAMAGE (10)
+
 SlimeData g_SlimeData = { 0 };
 SlimeData g_PrevSlimeData = { 0 };
 
@@ -48,6 +50,7 @@ void InitSlime()
 	g_SlimeData.active = false;
 	g_SlimeData.handle = 0;
 	g_SlimeData.hp = 0;
+	g_SlimeData.attack = 0;
 	g_SlimeData.slimeAnim = SLIME_ANIM_NONE;
 
 	for (int i = 0; i < SLIME_ANIM_MAX; i++)
@@ -75,6 +78,7 @@ void StartSlime()
 	g_SlimeData.boxCollision.height = SLIME_BOX_COLLISION_HEIGHT;
 
 	g_SlimeData.hp = SLIME_HP;
+	g_SlimeData.attack = SLIME_ATTACK_DAMAGE;
 
 	StartSlimeAnimation(SLIME_ANIM_IDLE);
 }
@@ -116,6 +120,7 @@ void UpdateSlime()
 	{
 		g_SlimeData.active = false;
 	}
+
 
 	UpdateSlimeAnimation();
 }

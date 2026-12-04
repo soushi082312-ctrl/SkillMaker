@@ -48,6 +48,9 @@ const PlayerAnimationParam PLAYER_ANIM_PARAM[PLAYER_ANIM_MAX] =
 #define SKILL_SPEED (20.0f)
 #define SKILL_RADIUS (15.0f)
 
+#define PLAYER_HP (100)
+#define PLAYER_ATTACK_DAMAGE (10)
+
 PlayerData g_PlayerData = { 0 };
 PlayerData g_PrevPlayerData = { 0 };
 
@@ -74,6 +77,8 @@ void InitPlayer()
 	g_PlayerData.isPose = false;
 	g_PlayerData.poseTimer = 0;
 	g_PlayerData.skillIntervalTimer = 0;
+	g_PlayerData.hp = 0;
+	g_PlayerData.attack = 0;
 
 	for (int i = 0; i < PLAYER_ANIM_MAX; i++)
 	{
@@ -110,7 +115,10 @@ void StartPlayer()
 	g_PlayerData.boxCollision.height = PLAYER_BOX_COLLISION_HEIGHT;
 
 	g_PlayerData.skill = GetSelectedSkill();
-
+	
+	g_PlayerData.hp = PLAYER_HP;
+	g_PlayerData.attack = PLAYER_ATTACK_DAMAGE;
+	
 	StartPlayerAnimation(PLAYER_ANIM_IDLE);
 }
 
@@ -189,6 +197,7 @@ void StepPlayer()
 	{
 		g_PlayerData.isAttack = true;
 		g_PlayerData.attackTimer = 0;
+		g_PlayerData.attack = PLAYER_ATTACK_DAMAGE;
 
 		StartPlayerAnimation(PLAYER_ANIM_ATTACK);
 	}
@@ -421,10 +430,22 @@ void DrawSelectSkill()
 
 	DrawGraph(550, 200, g_SkillHandle[g_SelectedSkill], TRUE);
 
-	DrawExtendString(650-2, 500-2, 3, 3, "← →：SELECT", GetColor(0, 0, 0));
-	DrawExtendString(650+2, 500-2, 3, 3, "← →：SELECT", GetColor(0, 0, 0));
-	DrawExtendString(650-2, 500+2, 3, 3, "← →：SELECT", GetColor(0, 0, 0));
-	DrawExtendString(650+2, 500+2, 3, 3, "← →：SELECT", GetColor(0, 0, 0));
+	DrawExtendString(650, 500, 3, 3, "← →：SELECT", GetColor(0, 0, 0));
+}
 
-	DrawExtendString(650, 500, 3, 3, "← →：SELECT", GetColor(255, 0, 0));
+void PlayerDead()
+{
+	if (g_PlayerData.hp <= 0)
+	{
+		g_PlayerData.active = false;		
+	}
+}
+
+void PlayerHitSlime()
+{
+	g_PlayerData.hp--;
+	if (g_PlayerData.hp <= 0)
+	{
+		PlayerDead();
+	}
 }

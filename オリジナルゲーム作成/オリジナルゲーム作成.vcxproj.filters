@@ -46,6 +46,9 @@
     <Filter Include="Source\Enemy\Slime">
       <UniqueIdentifier>{d2f9473b-b5f9-462e-a605-a3dc234ec9f9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Attack">
+      <UniqueIdentifier>{4b216cbd-34b2-471e-8e44-25782b780bf7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Sourse\Main.cpp">
@@ -98,6 +101,9 @@
     </ClCompile>
     <ClCompile Include="Sourse\Enemy\EnemyManager.cpp">
       <Filter>Source\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Sourse\Attack\AttackManager.cpp">
+      <Filter>Source\Attack</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -157,6 +163,9 @@
     </ClInclude>
     <ClInclude Include="Sourse\Enemy\EnemyManager.h">
       <Filter>Source\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Sourse\Attack\AttackManager.h">
+      <Filter>Source\Attack</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

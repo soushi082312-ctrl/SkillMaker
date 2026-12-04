@@ -33,6 +33,8 @@ struct PlayerData
 	int attackTimer;
 	int poseTimer;
 	int skillIntervalTimer;
+	int hp;
+	int attack;
 	VECTOR pos;
 	VECTOR move;
 	int handle;	
@@ -55,3 +57,7 @@ int GetSelectedSkill();
 
 void PlayerHitNormalBlockX(MapChipData mapChipData);
 void PlayerHitNormalBlockY(MapChipData mapChipData);
+
+void PlayerHitSlime();
+
+void PlayerDead();

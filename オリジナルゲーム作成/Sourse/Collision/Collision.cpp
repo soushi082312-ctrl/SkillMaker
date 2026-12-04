@@ -1,6 +1,7 @@
 ﻿#include "DxLib.h"
 #include "Collision.h"
 #include "../Player/Player.h"
+#include "../Enemy/Slime/Slime.h"
 #include "../TestMap/Block.h"
 #include "../TestMap/MapManager.h"
 #include <math.h>
@@ -65,10 +66,13 @@ bool CheckCircleCircle(float circleA_PosX, float circleA_PosY, float circleA_Rad
 	return false;
 }
 
+
+
 void CheckCollision()
 {
 	ChceckMapPlayerCollision();
 	ChceckMapSlimeCollision();
 	
-	
+	// 続き
+	/*CheckAttackSlimeCollision();*/
 }

@@ -136,6 +136,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Sourse\Animation\Animation.cpp" />
+    <ClCompile Include="Sourse\Attack\AttackManager.cpp" />
     <ClCompile Include="Sourse\BackGround\BackGround.cpp" />
     <ClCompile Include="Sourse\Camera\Camera.cpp" />
     <ClCompile Include="Sourse\Collision\Collision.cpp" />
@@ -155,6 +156,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Sourse\Animation\Animation.h" />
+    <ClInclude Include="Sourse\Attack\AttackManager.h" />
     <ClInclude Include="Sourse\BackGround\BackGround.h" />
     <ClInclude Include="Sourse\Camera\Camera.h" />
     <ClInclude Include="Sourse\Collision\Collision.h" />
