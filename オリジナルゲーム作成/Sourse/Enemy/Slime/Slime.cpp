@@ -2,6 +2,7 @@
 #include "Slime.h"
 #include "../../Collision/Collision.h"
 #include "../../Camera/Camera.h"
+#include "../../Attack/AttackManager.h"
 
 struct SlimeAnimationParam
 {
@@ -15,7 +16,7 @@ const SlimeAnimationParam SLIME_ANIM_PARAM[SLIME_ANIM_MAX] =
 {
 	8, 4, 32, 32,
 	8, 6, 32, 32,
-	8, 5, 32, 32,
+	10, 5, 32, 32,
 };
 
 #define SLIME_DEFAULT_POS_X (400.0f)
@@ -52,6 +53,7 @@ void InitSlime()
 	g_SlimeData.hp = 0;
 	g_SlimeData.attack = 0;
 	g_SlimeData.slimeAnim = SLIME_ANIM_NONE;
+	g_SlimeData.hpTimer = 0;
 
 	for (int i = 0; i < SLIME_ANIM_MAX; i++)
 	{
@@ -103,7 +105,10 @@ void StepSlime()
 
 	g_SlimeData.move.y += SLIME_GRAVITY;
 
-	StartSlimeAnimation(SLIME_ANIM_RUN);
+	if (g_SlimeData.hpTimer == 0)
+	{
+		StartSlimeAnimation(SLIME_ANIM_RUN);
+	}	
 }
 
 void UpdateSlime()
@@ -116,11 +121,17 @@ void UpdateSlime()
 	g_SlimeData.pos.x += g_SlimeData.move.x;
 	g_SlimeData.pos.y += g_SlimeData.move.y;
 
-	if (g_SlimeData.hp <= 0)
-	{
-		g_SlimeData.active = false;
-	}
+	
 
+	if (g_SlimeData.hpTimer > 0)
+	{
+		g_SlimeData.hpTimer--;
+
+		if (g_SlimeData.hpTimer == 0)
+		{
+			g_SlimeData.active = false;
+		}
+	}
 
 	UpdateSlimeAnimation();
 }
@@ -234,14 +245,35 @@ void CalcBoxCollision(SlimeData slime, float& x, float& y, float& w, float& h)
 	h = slime.boxCollision.height;
 }
 
-void SlimeHitPlayer(int index)
+void SlimeHitAttackDamage()
 {
-	g_SlimeData.hp--;
+	g_SlimeData.hp = g_SlimeData.hp - 10;
 
 	if (g_SlimeData.hp <= 0)
 	{
-		g_SlimeData.active = false;
+		g_SlimeData.hpTimer = 40;
 
 		StartSlimeAnimation(SLIME_ANIM_DIE);
+	}
+}
+
+void SlimeHitAttack(AttackData* attack)
+{
+	SlimeData slime = g_SlimeData;
+	const float POS_OFFSET = SLIME_MAP_COLLISION_OFFSET;
+	const float SIZE_OFFSET = SLIME_MAP_COLLISION_OFFSET * 2;
+
+
+	slime.pos.x = g_SlimeData.pos.x;
+	slime.pos.y = g_SlimeData.pos.y;
+
+	float x, y, w, h;
+	CalcBoxCollision(slime, x, y, w, h);
+
+	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET, attack->pos.x, attack->pos.y, attack->width, attack->height))
+	{
+		SlimeHitAttackDamage();
+
+		attack->active = false;
 	}
 }

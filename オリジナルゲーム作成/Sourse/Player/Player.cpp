@@ -6,6 +6,7 @@
 #include "../Skill/SkillManager.h"
 #include "../Skill/Skill.h"
 #include "../Scene/SceneManager.h"
+#include "../Attack/AttackManager.h"
 
 struct PlayerAnimationParam
 {
@@ -198,6 +199,18 @@ void StepPlayer()
 		g_PlayerData.isAttack = true;
 		g_PlayerData.attackTimer = 0;
 		g_PlayerData.attack = PLAYER_ATTACK_DAMAGE;
+
+		VECTOR vec;
+		if (g_PlayerData.isTurn)
+		{
+			vec = VGet(g_PlayerData.pos.x - 100, g_PlayerData.pos.y, 0.0f);
+		}
+		else
+		{
+			vec = VGet(g_PlayerData.pos.x + 100, g_PlayerData.pos.y, 0.0f);
+		}
+
+		RequestAttack(3, vec, 100, 100);
 
 		StartPlayerAnimation(PLAYER_ANIM_ATTACK);
 	}

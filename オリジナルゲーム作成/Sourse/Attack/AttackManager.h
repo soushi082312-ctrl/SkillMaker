@@ -9,7 +9,7 @@ void UpdateAttack();
 void DrawAttack();
 void FinAttack();
 
-struct AttackDtata
+struct AttackData
 {
 	bool active;
 	VECTOR pos;
@@ -21,3 +21,5 @@ struct AttackDtata
 };
 
 void RequestAttack(int timer, VECTOR pos, int width, int height);
+
+void CheckAttackSlimeCollision();

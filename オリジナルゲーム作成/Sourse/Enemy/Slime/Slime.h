@@ -2,6 +2,7 @@
 #include "../../TestMap/MapParameter.h"
 #include "../../Animation/Animation.h"
 #include "../../Collision/Collision.h"
+#include "../../Attack/AttackManager.h"
 
 #define SLIME_MAX (10)
 #define SLIME_WIDTH (32.0f)
@@ -25,6 +26,7 @@ struct SlimeData
 	int hp;
 	int handle;
 	int attack;
+	int hpTimer;
 	VECTOR pos;
 	VECTOR move;
 	AnimationData animation[SLIME_ANIM_MAX];
@@ -45,4 +47,6 @@ SlimeData GetSlime();
 void SlimeHitNormalBlockX(MapChipData mapChipData);
 void SlimeHitNormalBlockY(MapChipData mapChipData);
 
-void SlimeHitPlayer(int index);
+void SlimeHitAttackDamage();
+
+void SlimeHitAttack(AttackData* attack);

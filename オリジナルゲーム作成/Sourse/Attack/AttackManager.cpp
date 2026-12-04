@@ -1,9 +1,11 @@
 ﻿#include "DxLib.h"
 #include "AttackManager.h"
+#include "../Collision/Collision.h"
+#include "../Enemy/Slime/Slime.h"
 
 #define ATTACK_MAX (1)
 
-AttackDtata g_AttackData[ATTACK_MAX] = {0};
+AttackData g_AttackData[ATTACK_MAX] = {0};
 
 void InitAttack()
 {
@@ -36,7 +38,7 @@ void FinAttack()
 
 void RequestAttack(int timer, VECTOR pos, int width, int height)
 {
-	AttackDtata* attack = g_AttackData;
+	AttackData* attack = g_AttackData;
 	for (int i = 0; i < ATTACK_MAX; i++, attack++)
 	{
 		if (!attack->active)
@@ -53,4 +55,22 @@ void RequestAttack(int timer, VECTOR pos, int width, int height)
 			break;
 		}
 	}
+}
+
+void CheckAttackSlimeCollision()
+{
+	SlimeData slime = GetSlime();
+	int slimeX = (int)(slime.pos.x / MAP_CHIP_WIDTH);
+	int slimeY = (int)((slime.pos.y + SLIME_HEIGHT) / MAP_CHIP_HEIGHT);
+
+	AttackData* attack = g_AttackData;
+	for (int i = 0; i < ATTACK_MAX; i++, attack++)
+	{
+		if (attack->active)
+		{
+			SlimeHitAttack(attack);
+		}
+	}
+
+	
 }
