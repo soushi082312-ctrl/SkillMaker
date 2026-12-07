@@ -4,7 +4,7 @@ enum Scene
 {
 	SCENE_NONE,
 	SCENE_PLAY,
-	SCENE_SELECT,
+	SCENE_GAME_OVER,
 };
 
 enum SceneState

@@ -49,6 +49,9 @@
     <Filter Include="Source\Attack">
       <UniqueIdentifier>{4b216cbd-34b2-471e-8e44-25782b780bf7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Scene\GameOvera">
+      <UniqueIdentifier>{bed489bd-b1e4-4377-ac26-a1898d7e04d2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Sourse\Main.cpp">
@@ -104,6 +107,9 @@
     </ClCompile>
     <ClCompile Include="Sourse\Attack\AttackManager.cpp">
       <Filter>Source\Attack</Filter>
+    </ClCompile>
+    <ClCompile Include="Sourse\Scene\GameOvera\GameOveraScene.cpp">
+      <Filter>Source\Scene\GameOvera</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -166,6 +172,9 @@
     </ClInclude>
     <ClInclude Include="Sourse\Attack\AttackManager.h">
       <Filter>Source\Attack</Filter>
+    </ClInclude>
+    <ClInclude Include="Sourse\Scene\GameOvera\GameOveraScene.h">
+      <Filter>Source\Scene\GameOvera</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

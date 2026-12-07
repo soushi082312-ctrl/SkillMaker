@@ -274,6 +274,11 @@ void UpdatePlayer()
 		}
 	}
 
+	if (g_PlayerData.pos.y > 1000)
+	{
+		g_PlayerData.hp = 0;
+	}
+
 	g_PlayerData.pos.x += g_PlayerData.move.x;
 	g_PlayerData.pos.y += g_PlayerData.move.y;
 

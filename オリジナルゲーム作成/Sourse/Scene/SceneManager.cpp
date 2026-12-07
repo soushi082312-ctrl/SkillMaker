@@ -1,6 +1,6 @@
 ﻿#include "SceneManager.h"
 #include "Play/PlayScene.h"
-#include "Select/SelectScene.h"
+#include "GameOvera/GameOveraScene.h"
 
 Scene g_NowScene = SCENE_PLAY;
 
@@ -62,6 +62,10 @@ void InitScene()
 	case SCENE_PLAY:	
 		InitPlayScene();
 		break;
+	
+	case SCENE_GAME_OVER:
+		InitGameOverScene();
+		break;
 	}
 }
 
@@ -71,6 +75,10 @@ void LoadScene()
 	{
 	case SCENE_PLAY:	
 		LoadPlayScene();
+		break;
+	
+	case SCENE_GAME_OVER:
+		LoadGameOverScene();
 		break;
 	}
 }
@@ -82,6 +90,10 @@ void StartScene()
 	case SCENE_PLAY:	
 		StartPlayScene();
 		break;
+	
+	case SCENE_GAME_OVER:
+		StartGameOverScene();
+		break;
 	}
 }
 
@@ -91,6 +103,10 @@ void StepScene()
 	{
 	case SCENE_PLAY:	
 		StepPlayScene();
+		break;
+	
+	case SCENE_GAME_OVER:
+		StepGameOverScene();
 		break;
 	}
 }
@@ -102,6 +118,10 @@ void UpdateScene()
 	case SCENE_PLAY:	
 		UpdatePlayScene();
 		break;
+	
+	case SCENE_GAME_OVER:
+		UpdateGameOverScene();
+		break;
 	}
 }
 
@@ -112,6 +132,10 @@ void DrawScene()
 	case SCENE_PLAY:	
 		DrawPlayScene();
 		break;
+	
+	case SCENE_GAME_OVER:
+		DrawGameOverScene();
+		break;
 	}
 }
 
@@ -121,6 +145,10 @@ void FinScene()
 	{
 	case SCENE_PLAY:	
 		FinPlayScene();
+		break;
+	
+	case SCENE_GAME_OVER:
+		FinGameOverScene();
 		break;
 	}
 }
