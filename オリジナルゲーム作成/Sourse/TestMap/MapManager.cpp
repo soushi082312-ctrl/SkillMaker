@@ -55,6 +55,7 @@ void ChceckMapPlayerCollision()
 			case NORMAL_BLOCK_L:
 			case NORMAL_BLOCK_C:
 			case NORMAL_BLOCK_R:
+			case WOODEN_BOX:
 			case INVISIBLE_BLOCK:
 				PlayerHitNormalBlockX(mapChipData);
 				break;
@@ -76,6 +77,7 @@ void ChceckMapPlayerCollision()
 			case NORMAL_BLOCK_L:
 			case NORMAL_BLOCK_C:
 			case NORMAL_BLOCK_R:
+			case WOODEN_BOX:
 			case INVISIBLE_BLOCK:
 				PlayerHitNormalBlockY(mapChipData);
 				break;
@@ -109,6 +111,7 @@ void ChceckMapSlimeCollision()
 			case NORMAL_BLOCK_L:
 			case NORMAL_BLOCK_C:
 			case NORMAL_BLOCK_R:
+			case WOODEN_BOX:
 			case INVISIBLE_BLOCK:
 				SlimeHitNormalBlockX(mapChipData);
 				break;
@@ -130,6 +133,7 @@ void ChceckMapSlimeCollision()
 			case NORMAL_BLOCK_L:
 			case NORMAL_BLOCK_C:
 			case NORMAL_BLOCK_R:
+			case WOODEN_BOX:
 			case INVISIBLE_BLOCK:
 				SlimeHitNormalBlockY(mapChipData);
 				break;

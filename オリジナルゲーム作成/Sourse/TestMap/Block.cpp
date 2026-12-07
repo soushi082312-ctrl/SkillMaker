@@ -21,6 +21,7 @@ void LoadBlock()
 	g_BlockHandle[NORMAL_BLOCK_L] = LoadGraph("Data/Map/草花咲く横長の地面タイルL.png");
 	g_BlockHandle[NORMAL_BLOCK_C] = LoadGraph("Data/Map/草花咲く横長の地面タイルC.png");
 	g_BlockHandle[NORMAL_BLOCK_R] = LoadGraph("Data/Map/草花咲く横長の地面タイルR.png");
+	g_BlockHandle[WOODEN_BOX] = LoadGraph("Data/Map/木箱.png");
 	g_BlockHandle[INVISIBLE_BLOCK] = LoadGraph("Data/Map/透明ブロック.png");
 }
 
