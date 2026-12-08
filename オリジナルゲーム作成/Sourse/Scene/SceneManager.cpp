@@ -48,7 +48,7 @@ void SceneManagerUpdate()
 	case SCENE_STATE_FIN:	
 		FinScene();
 
-		
+		g_NowScene = g_NextScene;
 		
 		g_SceneState = SCENE_STATE_INIT;
 		break;
@@ -151,6 +151,8 @@ void FinScene()
 		FinGameOverScene();
 		break;
 	}
+
+
 }
 
 void ChangeScene(Scene scene)

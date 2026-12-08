@@ -277,6 +277,12 @@ void UpdatePlayer()
 	if (g_PlayerData.pos.y > 1000)
 	{
 		g_PlayerData.hp = 0;
+
+	}
+
+	if (g_PlayerData.hp <= 0)
+	{
+		ChangeScene(SCENE_GAME_OVER);
 	}
 
 	g_PlayerData.pos.x += g_PlayerData.move.x;
