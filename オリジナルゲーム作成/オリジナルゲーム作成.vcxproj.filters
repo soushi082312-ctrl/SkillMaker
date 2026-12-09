@@ -52,6 +52,9 @@
     <Filter Include="Source\Scene\GameOvera">
       <UniqueIdentifier>{bed489bd-b1e4-4377-ac26-a1898d7e04d2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Enemy\Goblin">
+      <UniqueIdentifier>{14891488-ff0c-4acd-b8ff-2f36ab5b3ef4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Sourse\Main.cpp">
@@ -110,6 +113,9 @@
     </ClCompile>
     <ClCompile Include="Sourse\Scene\GameOvera\GameOveraScene.cpp">
       <Filter>Source\Scene\GameOvera</Filter>
+    </ClCompile>
+    <ClCompile Include="Sourse\Enemy\Goblin\Goblin.cpp">
+      <Filter>Source\Enemy\Goblin</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -175,6 +181,9 @@
     </ClInclude>
     <ClInclude Include="Sourse\Scene\GameOvera\GameOveraScene.h">
       <Filter>Source\Scene\GameOvera</Filter>
+    </ClInclude>
+    <ClInclude Include="Sourse\Enemy\Goblin\Goblin.h">
+      <Filter>Source\Enemy\Goblin</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

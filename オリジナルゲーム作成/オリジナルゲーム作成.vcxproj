@@ -141,6 +141,7 @@
     <ClCompile Include="Sourse\Camera\Camera.cpp" />
     <ClCompile Include="Sourse\Collision\Collision.cpp" />
     <ClCompile Include="Sourse\Enemy\EnemyManager.cpp" />
+    <ClCompile Include="Sourse\Enemy\Goblin\Goblin.cpp" />
     <ClCompile Include="Sourse\Enemy\Slime\Slime.cpp" />
     <ClCompile Include="Sourse\FPS\FPS.cpp" />
     <ClCompile Include="Sourse\Input\Input.cpp" />
@@ -162,6 +163,7 @@
     <ClInclude Include="Sourse\Camera\Camera.h" />
     <ClInclude Include="Sourse\Collision\Collision.h" />
     <ClInclude Include="Sourse\Enemy\EnemyManager.h" />
+    <ClInclude Include="Sourse\Enemy\Goblin\Goblin.h" />
     <ClInclude Include="Sourse\Enemy\Slime\Slime.h" />
     <ClInclude Include="Sourse\FPS\FPS.h" />
     <ClInclude Include="Sourse\GameSetting\GameSetting.h" />
