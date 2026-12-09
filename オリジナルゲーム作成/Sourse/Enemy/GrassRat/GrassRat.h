@@ -1,0 +1,43 @@
+﻿#pragma once
+#include "../../TestMap/MapParameter.h"
+#include "../../Animation/Animation.h"
+#include "../../Collision/Collision.h"
+
+#define GRASSRAT_MAX (10)
+#define GRASSRAT_WIDTH (27.0f)
+#define GRASSRAT_HEIGHT (30.0f)
+#define GRASSRAT_RADIUS (0.0f)
+
+enum GrassRatAnimationType
+{
+	GRASSRAT_ANIM_RUN,
+	GRASSRAT_ANIM_MAX,
+	GRASSRAT_ANIM_NONE = -1
+};
+
+struct GrassRatData
+{
+	bool active;
+	bool isTurn;
+	int hp;
+	int handle;
+	int attack;
+	VECTOR pos;
+	VECTOR move;
+	AnimationData animation[GRASSRAT_ANIM_MAX];
+	GrassRatAnimationType grassratanim;
+	BoxCollision boxCollision;
+};
+
+void InitGrassRat();
+void LoadGrassRat();
+void StartGrassRat();
+void StepGrassrat();
+void UpdateGrassRat();
+void DrawGrassRat();
+void FinGrassRat();
+
+GrassRatData GetGrassRat();
+
+void GrassRatHitNormalBlockX(MapChipData mapChipData);
+void GrassRatHitNormalBlockY(MapChipData mapChipData);
