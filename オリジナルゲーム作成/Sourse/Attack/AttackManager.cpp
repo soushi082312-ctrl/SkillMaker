@@ -2,6 +2,7 @@
 #include "AttackManager.h"
 #include "../Collision/Collision.h"
 #include "../Enemy/Slime/Slime.h"
+#include "../Camera/Camera.h"
 
 #define ATTACK_MAX (1)
 

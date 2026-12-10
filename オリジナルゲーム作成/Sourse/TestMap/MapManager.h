@@ -8,3 +8,4 @@ void FinMap();
 
 void ChceckMapPlayerCollision();
 void ChceckMapSlimeCollision();
+void ChceckMapGrassRatCollision();

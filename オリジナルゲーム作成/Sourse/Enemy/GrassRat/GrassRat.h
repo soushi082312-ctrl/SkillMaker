@@ -19,20 +19,22 @@ struct GrassRatData
 {
 	bool active;
 	bool isTurn;
+	bool isAir;
 	int hp;
 	int handle;
 	int attack;
+	int hpTimer;
 	VECTOR pos;
 	VECTOR move;
 	AnimationData animation[GRASSRAT_ANIM_MAX];
-	GrassRatAnimationType grassratanim;
+	GrassRatAnimationType grassratAnim;
 	BoxCollision boxCollision;
 };
 
 void InitGrassRat();
 void LoadGrassRat();
 void StartGrassRat();
-void StepGrassrat();
+void StepGrassRat();
 void UpdateGrassRat();
 void DrawGrassRat();
 void FinGrassRat();

@@ -4,6 +4,7 @@
 #include "Block.h"
 #include "../Player/Player.h"
 #include "../Enemy/Slime/Slime.h"
+#include "../Enemy/GrassRat/GrassRat.h"
 
 #define CHECK_ROUND_NUM (2)
 
@@ -136,6 +137,62 @@ void ChceckMapSlimeCollision()
 			case WOODEN_BOX:
 			case INVISIBLE_BLOCK:
 				SlimeHitNormalBlockY(mapChipData);
+				break;
+			}
+		}
+	}
+
+}
+
+void ChceckMapGrassRatCollision()
+{
+	GrassRatData grassrat = GetGrassRat();
+	int grassratX = (int)(grassrat.pos.x / MAP_CHIP_WIDTH);
+	int grassratY = (int)((grassrat.pos.y + GRASSRAT_HEIGHT) / MAP_CHIP_HEIGHT);
+	int left = grassratX - CHECK_ROUND_NUM;
+	int top = grassratY - CHECK_ROUND_NUM;
+	int right = grassratX + CHECK_ROUND_NUM;
+	int bottom = grassratY + CHECK_ROUND_NUM;
+
+	for (int y = top; y <= bottom; y++)
+	{
+		if (y < 0 || y >= MAP_CHIP_Y_NUM) continue;
+
+		for (int x = left; x <= right; x++)
+		{
+			if (x < 0 || x >= MAP_CHIP_X_NUM) continue;
+
+			MapChipData mapChipData = GetMapChipData(x, y);
+			switch (mapChipData.mapChip)
+			{
+			case NORMAL_BLOCK_L:
+			case NORMAL_BLOCK_C:
+			case NORMAL_BLOCK_R:
+			case WOODEN_BOX:
+			case INVISIBLE_BLOCK:
+				GrassRatHitNormalBlockX(mapChipData);
+				break;
+			}
+		}
+	}
+
+	for (int y = top; y <= bottom; y++)
+	{
+		if (y < 0 || y >= MAP_CHIP_Y_NUM) continue;
+
+		for (int x = left; x <= right; x++)
+		{
+			if (x < 0 || x >= MAP_CHIP_X_NUM) continue;
+
+			MapChipData mapChipData = GetMapChipData(x, y);
+			switch (mapChipData.mapChip)
+			{
+			case NORMAL_BLOCK_L:
+			case NORMAL_BLOCK_C:
+			case NORMAL_BLOCK_R:
+			case WOODEN_BOX:
+			case INVISIBLE_BLOCK:
+				GrassRatHitNormalBlockY(mapChipData);
 				break;
 			}
 		}

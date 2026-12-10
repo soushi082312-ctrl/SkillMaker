@@ -2,6 +2,7 @@
 #include "Collision.h"
 #include "../Player/Player.h"
 #include "../Enemy/Slime/Slime.h"
+#include "../Enemy/GrassRat/GrassRat.h"
 #include "../TestMap/Block.h"
 #include "../TestMap/MapManager.h"
 #include <math.h>
@@ -72,6 +73,7 @@ void CheckCollision()
 {
 	ChceckMapPlayerCollision();
 	ChceckMapSlimeCollision();
+	ChceckMapGrassRatCollision();
 	
 	CheckAttackSlimeCollision();
 }
