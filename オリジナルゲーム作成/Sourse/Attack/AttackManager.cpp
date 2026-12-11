@@ -2,6 +2,7 @@
 #include "AttackManager.h"
 #include "../Collision/Collision.h"
 #include "../Enemy/Slime/Slime.h"
+#include "../Enemy/GrassRat/GrassRat.h"
 #include "../Camera/Camera.h"
 
 #define ATTACK_MAX (1)
@@ -74,4 +75,20 @@ void CheckAttackSlimeCollision()
 	}
 
 	
+}
+
+void CheckAttackGrassRatCollision()
+{
+	GrassRatData grassrat = GetGrassRat();
+	int grassratX = (int)(grassrat.pos.x / MAP_CHIP_WIDTH);
+	int grassratY = (int)((grassrat.pos.y + GRASSRAT_HEIGHT) / MAP_CHIP_HEIGHT);
+
+	AttackData* attack = g_AttackData;
+	for (int i = 0; i < ATTACK_MAX; i++, attack++)
+	{
+		if (attack->active)
+		{
+			GrassRatHitAttack(attack);
+		}
+	}
 }

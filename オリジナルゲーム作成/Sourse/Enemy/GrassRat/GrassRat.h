@@ -2,6 +2,7 @@
 #include "../../TestMap/MapParameter.h"
 #include "../../Animation/Animation.h"
 #include "../../Collision/Collision.h"
+#include "../../Attack/AttackManager.h"
 
 #define GRASSRAT_MAX (10)
 #define GRASSRAT_WIDTH (27.0f)
@@ -43,3 +44,7 @@ GrassRatData GetGrassRat();
 
 void GrassRatHitNormalBlockX(MapChipData mapChipData);
 void GrassRatHitNormalBlockY(MapChipData mapChipData);
+
+void GrassRatHitAttackDamage();
+
+void GrassRatHitAttack(AttackData* attack);

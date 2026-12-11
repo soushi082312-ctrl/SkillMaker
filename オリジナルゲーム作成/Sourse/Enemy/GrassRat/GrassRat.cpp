@@ -17,7 +17,7 @@ const GrassRatAnimationParam GRASSRAT_ANIM_PARAM[GRASSRAT_ANIM_MAX] =
 };
 
 #define GRASSRAT_DEFAULT_POS_X (700.0f)
-#define GRASSRAT_DEFAULT_POS_Y (824.0f)
+#define GRASSRAT_DEFAULT_POS_Y (840.0f)
 #define GRASSRAT_MOVE_SPEED (1.0f)
 
 #define GRASSRAT_GRAVITY (0.4f)
@@ -235,4 +235,36 @@ void CalcBoxCollision(GrassRatData slime, float& x, float& y, float& w, float& h
 	y = slime.pos.y + slime.boxCollision.pos.y;
 	w = slime.boxCollision.width;
 	h = slime.boxCollision.height;
+}
+
+void GrassRatHitAttackDamage()
+{
+	g_GrassRatData.hp = g_GrassRatData.hp - 10;
+
+	if (g_GrassRatData.hp <= 0)
+	{
+		g_GrassRatData.hpTimer = 40;
+
+	}
+}
+
+void GrassRatHitAttack(AttackData* attack)
+{
+	GrassRatData grassrat = g_GrassRatData;
+	const float POS_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET;
+	const float SIZE_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET * 2;
+
+
+	grassrat.pos.x = g_GrassRatData.pos.x;
+	grassrat.pos.y = g_GrassRatData.pos.y;
+
+	float x, y, w, h;
+	CalcBoxCollision(grassrat, x, y, w, h);
+
+	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET, attack->pos.x, attack->pos.y, attack->width, attack->height))
+	{
+		GrassRatHitAttackDamage();
+
+		attack->active = false;
+	}
 }
