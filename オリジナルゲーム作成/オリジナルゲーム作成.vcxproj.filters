@@ -55,6 +55,9 @@
     <Filter Include="Source\Enemy\GrassRat">
       <UniqueIdentifier>{14891488-ff0c-4acd-b8ff-2f36ab5b3ef4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Scene\BOSS1">
+      <UniqueIdentifier>{3e320601-f77b-47a2-93ed-22aedd0c00d8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Sourse\Main.cpp">
@@ -116,6 +119,9 @@
     </ClCompile>
     <ClCompile Include="Sourse\Enemy\GrassRat\GrassRat.cpp">
       <Filter>Source\Enemy\GrassRat</Filter>
+    </ClCompile>
+    <ClCompile Include="Sourse\Scene\BOSS1\BOSS1.cpp">
+      <Filter>Source\Scene\BOSS1</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -184,6 +190,9 @@
     </ClInclude>
     <ClInclude Include="Sourse\Enemy\GrassRat\GrassRat.h">
       <Filter>Source\Enemy\GrassRat</Filter>
+    </ClInclude>
+    <ClInclude Include="Sourse\Scene\BOSS1\BOSS1.h">
+      <Filter>Source\Scene\BOSS1</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
