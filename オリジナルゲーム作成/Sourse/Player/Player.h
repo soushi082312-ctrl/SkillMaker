@@ -57,6 +57,8 @@ int GetSelectedSkill();
 
 void PlayerHitNormalBlockX(MapChipData mapChipData);
 void PlayerHitNormalBlockY(MapChipData mapChipData);
+void PlayerHitNormalBlockX(Boss1MapChipData boss1mapChipData);
+void PlayerHitNormalBlockY(Boss1MapChipData boss1mapChipData);
 
 void PlayerHitSlime();
 

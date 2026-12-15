@@ -4,6 +4,7 @@ enum Scene
 {
 	SCENE_NONE,
 	SCENE_PLAY,
+	SCENE_BOSS1,
 	SCENE_GAME_OVER,
 };
 

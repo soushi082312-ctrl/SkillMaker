@@ -123,6 +123,9 @@
     <ClCompile Include="Sourse\Scene\BOSS1\BOSS1.cpp">
       <Filter>Source\Scene\BOSS1</Filter>
     </ClCompile>
+    <ClCompile Include="Sourse\TestMap\Boss1MapChip.cpp">
+      <Filter>Source\TestMap</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Sourse\TestMap\Block.h">
@@ -193,6 +196,9 @@
     </ClInclude>
     <ClInclude Include="Sourse\Scene\BOSS1\BOSS1.h">
       <Filter>Source\Scene\BOSS1</Filter>
+    </ClInclude>
+    <ClInclude Include="Sourse\TestMap\Boss1MapChip.h">
+      <Filter>Source\TestMap</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

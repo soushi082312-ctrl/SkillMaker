@@ -154,6 +154,7 @@
     <ClCompile Include="Sourse\Skill\Skill.cpp" />
     <ClCompile Include="Sourse\Skill\SkillManager.cpp" />
     <ClCompile Include="Sourse\TestMap\Block.cpp" />
+    <ClCompile Include="Sourse\TestMap\Boss1MapChip.cpp" />
     <ClCompile Include="Sourse\TestMap\MapChip.cpp" />
     <ClCompile Include="Sourse\TestMap\MapManager.cpp" />
   </ItemGroup>
@@ -178,6 +179,7 @@
     <ClInclude Include="Sourse\Skill\SkillManager.h" />
     <ClInclude Include="Sourse\Skill\SkillParameter.h" />
     <ClInclude Include="Sourse\TestMap\Block.h" />
+    <ClInclude Include="Sourse\TestMap\Boss1MapChip.h" />
     <ClInclude Include="Sourse\TestMap\MapChip.h" />
     <ClInclude Include="Sourse\TestMap\MapManager.h" />
     <ClInclude Include="Sourse\TestMap\MapParameter.h" />

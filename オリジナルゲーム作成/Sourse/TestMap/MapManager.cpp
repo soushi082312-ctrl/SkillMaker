@@ -1,6 +1,7 @@
 ﻿#include "MapManager.h"
 #include "MapParameter.h"
 #include "MapChip.h"
+#include "Boss1MapChip.h"
 #include "Block.h"
 #include "../Player/Player.h"
 #include "../Enemy/Slime/Slime.h"
@@ -16,11 +17,13 @@ void LoadMap()
 {
     LoadBlock();
     LoadMapChipData();
+	LoadBoss1MapChipData();
 }
 
 void StartMap()
 {
 	CreateMap();
+	CreateBoss1Map();
 }
 
 void DrawMap()
@@ -62,6 +65,24 @@ void ChceckMapPlayerCollision()
 				break;
 			}
 		}
+
+		if (y < 0 || y >= BOSS1_MAP_CHIP_Y_NUM) continue;
+
+		for (int x = left; x <= right; x++)
+		{
+			if (x < 0 || x >= BOSS1_MAP_CHIP_X_NUM) continue;
+
+			Boss1MapChipData boss1mapChipData = GetBoss1MapChipData(x, y);
+			switch (boss1mapChipData.mapChip)
+			{
+			case NORMAL_BLOCK_L:
+			case NORMAL_BLOCK_C:
+			case NORMAL_BLOCK_R:
+			case INVISIBLE_BLOCK:
+				PlayerHitNormalBlockX(boss1mapChipData);
+				break;
+			}
+		}
 	}
 
 	for (int y = top; y <= bottom; y++)
@@ -81,6 +102,24 @@ void ChceckMapPlayerCollision()
 			case WOODEN_BOX:
 			case INVISIBLE_BLOCK:
 				PlayerHitNormalBlockY(mapChipData);
+				break;
+			}
+		}
+
+		if (y < 0 || y >= BOSS1_MAP_CHIP_Y_NUM) continue;
+
+		for (int x = left; x <= right; x++)
+		{
+			if (x < 0 || x >= BOSS1_MAP_CHIP_X_NUM) continue;
+
+			Boss1MapChipData bossMapChipData = GetBoss1MapChipData(x, y);
+			switch (bossMapChipData.mapChip)
+			{
+			case NORMAL_BLOCK_L:
+			case NORMAL_BLOCK_C:
+			case NORMAL_BLOCK_R:
+			case INVISIBLE_BLOCK:
+				PlayerHitNormalBlockY(bossMapChipData);
 				break;
 			}
 		}
@@ -174,6 +213,7 @@ void ChceckMapGrassRatCollision()
 				break;
 			}
 		}
+
 	}
 
 	for (int y = top; y <= bottom; y++)
