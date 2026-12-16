@@ -3,13 +3,18 @@
 #include "BOSS1/BOSS1.h"
 #include "GameOvera/GameOveraScene.h"
 
-Scene g_NowScene = SCENE_BOSS1;
+Scene g_NowScene = SCENE_PLAY;
 
 Scene g_NextScene = SCENE_PLAY;
 
 SceneState g_SceneState = SCENE_STATE_INIT;
 
 bool g_IsLoopEnd = false;
+
+Scene GetNowScene()
+{
+	return g_NowScene;
+}
 
 void SceneManagerUpdate()
 {

@@ -58,6 +58,9 @@
     <Filter Include="Source\Scene\BOSS1">
       <UniqueIdentifier>{3e320601-f77b-47a2-93ed-22aedd0c00d8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Scene\Play2">
+      <UniqueIdentifier>{3d314994-31ea-41ce-a95c-9e8e33023878}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Sourse\Main.cpp">
@@ -124,6 +127,12 @@
       <Filter>Source\Scene\BOSS1</Filter>
     </ClCompile>
     <ClCompile Include="Sourse\TestMap\Boss1MapChip.cpp">
+      <Filter>Source\TestMap</Filter>
+    </ClCompile>
+    <ClCompile Include="Sourse\Scene\Play2\Play2Scene.cpp">
+      <Filter>Source\Scene\Play2</Filter>
+    </ClCompile>
+    <ClCompile Include="Sourse\TestMap\Map2Chip.cpp">
       <Filter>Source\TestMap</Filter>
     </ClCompile>
   </ItemGroup>
@@ -198,6 +207,12 @@
       <Filter>Source\Scene\BOSS1</Filter>
     </ClInclude>
     <ClInclude Include="Sourse\TestMap\Boss1MapChip.h">
+      <Filter>Source\TestMap</Filter>
+    </ClInclude>
+    <ClInclude Include="Sourse\Scene\Play2\Play2Scene.h">
+      <Filter>Source\Scene\Play2</Filter>
+    </ClInclude>
+    <ClInclude Include="Sourse\TestMap\Map2Chip.h">
       <Filter>Source\TestMap</Filter>
     </ClInclude>
   </ItemGroup>

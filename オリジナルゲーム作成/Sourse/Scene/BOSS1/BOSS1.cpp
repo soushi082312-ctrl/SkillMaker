@@ -37,7 +37,7 @@ void LoadBoss1Scene()
 
 	LoadSkill();
 
-	LoadMap();
+	LoadBoss1Map();
 }
 
 void StartBoss1Scene()

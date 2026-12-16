@@ -2,6 +2,8 @@
 
 void InitMap();
 void LoadMap();
+void LoadBoss1Map();
+void LoadMap2();
 void StartMap();
 void DrawMap();
 void FinMap();

@@ -28,3 +28,5 @@ void DrawScene();
 void FinScene();
 
 void ChangeScene(Scene scene);
+
+Scene GetNowScene();

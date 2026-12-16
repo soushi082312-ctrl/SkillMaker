@@ -17,6 +17,11 @@ void LoadMap()
 {
     LoadBlock();
     LoadMapChipData();
+}
+
+void LoadBoss1Map()
+{
+	LoadBlock();
 	LoadBoss1MapChipData();
 }
 

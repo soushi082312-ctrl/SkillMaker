@@ -149,12 +149,14 @@
     <ClCompile Include="Sourse\Player\Player.cpp" />
     <ClCompile Include="Sourse\Scene\BOSS1\BOSS1.cpp" />
     <ClCompile Include="Sourse\Scene\GameOvera\GameOveraScene.cpp" />
+    <ClCompile Include="Sourse\Scene\Play2\Play2Scene.cpp" />
     <ClCompile Include="Sourse\Scene\Play\PlayScene.cpp" />
     <ClCompile Include="Sourse\Scene\SceneManager.cpp" />
     <ClCompile Include="Sourse\Skill\Skill.cpp" />
     <ClCompile Include="Sourse\Skill\SkillManager.cpp" />
     <ClCompile Include="Sourse\TestMap\Block.cpp" />
     <ClCompile Include="Sourse\TestMap\Boss1MapChip.cpp" />
+    <ClCompile Include="Sourse\TestMap\Map2Chip.cpp" />
     <ClCompile Include="Sourse\TestMap\MapChip.cpp" />
     <ClCompile Include="Sourse\TestMap\MapManager.cpp" />
   </ItemGroup>
@@ -173,6 +175,7 @@
     <ClInclude Include="Sourse\Player\Player.h" />
     <ClInclude Include="Sourse\Scene\BOSS1\BOSS1.h" />
     <ClInclude Include="Sourse\Scene\GameOvera\GameOveraScene.h" />
+    <ClInclude Include="Sourse\Scene\Play2\Play2Scene.h" />
     <ClInclude Include="Sourse\Scene\Play\PlayScene.h" />
     <ClInclude Include="Sourse\Scene\SceneManager.h" />
     <ClInclude Include="Sourse\Skill\Skill.h" />
@@ -180,6 +183,7 @@
     <ClInclude Include="Sourse\Skill\SkillParameter.h" />
     <ClInclude Include="Sourse\TestMap\Block.h" />
     <ClInclude Include="Sourse\TestMap\Boss1MapChip.h" />
+    <ClInclude Include="Sourse\TestMap\Map2Chip.h" />
     <ClInclude Include="Sourse\TestMap\MapChip.h" />
     <ClInclude Include="Sourse\TestMap\MapManager.h" />
     <ClInclude Include="Sourse\TestMap\MapParameter.h" />
