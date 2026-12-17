@@ -6,11 +6,13 @@
 #include "../Player/Player.h"
 #include "../Enemy/Slime/Slime.h"
 #include "../Enemy/GrassRat/GrassRat.h"
+#include "../Scene/SceneManager.h"
 
 #define CHECK_ROUND_NUM (2)
 
 void InitMap()
 {
+	InitBlock();
 }
 
 void LoadMap()
@@ -28,6 +30,10 @@ void LoadBoss1Map()
 void StartMap()
 {
 	CreateMap();
+}
+
+void StartBoss1Map()
+{
 	CreateBoss1Map();
 }
 
@@ -50,15 +56,18 @@ void ChceckMapPlayerCollision()
 	int right = playerX + CHECK_ROUND_NUM;
 	int bottom = playerY + CHECK_ROUND_NUM;
 
+	int x_num = GetCurrentMapChipDataXNum();
+	int y_num = GetCurrentMapChipDataYNum();
+
 	for (int y = top; y <= bottom; y++)
 	{
-		if (y < 0 || y >= MAP_CHIP_Y_NUM) continue;
+		if (y < 0 || y >= y_num) continue;
 
 		for (int x = left; x <= right; x++)
 		{
-			if (x < 0 || x >= MAP_CHIP_X_NUM) continue;
+			if (x < 0 || x >= x_num) continue;
 
-			MapChipData mapChipData = GetMapChipData(x, y);
+			MapChipData mapChipData = GetCurrentMapChipData(x, y);
 			switch (mapChipData.mapChip)
 			{
 			case NORMAL_BLOCK_L:
@@ -70,64 +79,34 @@ void ChceckMapPlayerCollision()
 				break;
 			}
 		}
-
-		if (y < 0 || y >= BOSS1_MAP_CHIP_Y_NUM) continue;
-
-		for (int x = left; x <= right; x++)
-		{
-			if (x < 0 || x >= BOSS1_MAP_CHIP_X_NUM) continue;
-
-			Boss1MapChipData boss1mapChipData = GetBoss1MapChipData(x, y);
-			switch (boss1mapChipData.mapChip)
-			{
-			case NORMAL_BLOCK_L:
-			case NORMAL_BLOCK_C:
-			case NORMAL_BLOCK_R:
-			case INVISIBLE_BLOCK:
-				PlayerHitNormalBlockX(boss1mapChipData);
-				break;
-			}
-		}
 	}
 
 	for (int y = top; y <= bottom; y++)
 	{
-		if (y < 0 || y >= MAP_CHIP_Y_NUM) continue;
+		if (y < 0 || y >= y_num) continue;
 
 		for (int x = left; x <= right; x++)
 		{
-			if (x < 0 || x >= MAP_CHIP_X_NUM) continue;
+			if (x < 0 || x >= x_num) continue;
 
-			MapChipData mapChipData = GetMapChipData(x, y);
+			MapChipData mapChipData = GetCurrentMapChipData(x, y);
+
 			switch (mapChipData.mapChip)
 			{
 			case NORMAL_BLOCK_L:
 			case NORMAL_BLOCK_C:
 			case NORMAL_BLOCK_R:
 			case WOODEN_BOX:
-			case INVISIBLE_BLOCK:
+			case INVISIBLE_BLOCK:			
 				PlayerHitNormalBlockY(mapChipData);
 				break;
-			}
-		}
 
-		if (y < 0 || y >= BOSS1_MAP_CHIP_Y_NUM) continue;
-
-		for (int x = left; x <= right; x++)
-		{
-			if (x < 0 || x >= BOSS1_MAP_CHIP_X_NUM) continue;
-
-			Boss1MapChipData bossMapChipData = GetBoss1MapChipData(x, y);
-			switch (bossMapChipData.mapChip)
-			{
-			case NORMAL_BLOCK_L:
-			case NORMAL_BLOCK_C:
-			case NORMAL_BLOCK_R:
-			case INVISIBLE_BLOCK:
-				PlayerHitNormalBlockY(bossMapChipData);
+			case NEXT_STAGE:
+				ChangeScene(SCENE_BOSS1);
 				break;
 			}
 		}
+
 	}
 
 }
@@ -142,15 +121,19 @@ void ChceckMapSlimeCollision()
 	int right = slimeX + CHECK_ROUND_NUM;
 	int bottom = slimeY + CHECK_ROUND_NUM;
 
+	int x_num = GetCurrentMapChipDataXNum();
+	int y_num = GetCurrentMapChipDataYNum();
+
 	for (int y = top; y <= bottom; y++)
 	{
-		if (y < 0 || y >= MAP_CHIP_Y_NUM) continue;
+		if (y < 0 || y >= y_num) continue;
 
 		for (int x = left; x <= right; x++)
 		{
-			if (x < 0 || x >= MAP_CHIP_X_NUM) continue;
+			if (x < 0 || x >= x_num) continue;
 
-			MapChipData mapChipData = GetMapChipData(x, y);
+			MapChipData mapChipData = GetCurrentMapChipData(x, y);
+
 			switch (mapChipData.mapChip)
 			{
 			case NORMAL_BLOCK_L:
@@ -166,13 +149,13 @@ void ChceckMapSlimeCollision()
 
 	for (int y = top; y <= bottom; y++)
 	{
-		if (y < 0 || y >= MAP_CHIP_Y_NUM) continue;
+		if (y < 0 || y >= y_num) continue;
 
 		for (int x = left; x <= right; x++)
 		{
-			if (x < 0 || x >= MAP_CHIP_X_NUM) continue;
+			if (x < 0 || x >= x_num) continue;
 
-			MapChipData mapChipData = GetMapChipData(x, y);
+			MapChipData mapChipData = GetCurrentMapChipData(x, y);
 			switch (mapChipData.mapChip)
 			{
 			case NORMAL_BLOCK_L:
@@ -198,15 +181,18 @@ void ChceckMapGrassRatCollision()
 	int right = grassratX + CHECK_ROUND_NUM;
 	int bottom = grassratY + CHECK_ROUND_NUM;
 
+	int x_num = GetCurrentMapChipDataXNum();
+	int y_num = GetCurrentMapChipDataYNum();
+
 	for (int y = top; y <= bottom; y++)
 	{
-		if (y < 0 || y >= MAP_CHIP_Y_NUM) continue;
+		if (y < 0 || y >= y_num) continue;
 
 		for (int x = left; x <= right; x++)
 		{
-			if (x < 0 || x >= MAP_CHIP_X_NUM) continue;
+			if (x < 0 || x >= x_num) continue;
 
-			MapChipData mapChipData = GetMapChipData(x, y);
+			MapChipData mapChipData = GetCurrentMapChipData(x, y);
 			switch (mapChipData.mapChip)
 			{
 			case NORMAL_BLOCK_L:
@@ -223,13 +209,13 @@ void ChceckMapGrassRatCollision()
 
 	for (int y = top; y <= bottom; y++)
 	{
-		if (y < 0 || y >= MAP_CHIP_Y_NUM) continue;
+		if (y < 0 || y >= y_num) continue;
 
 		for (int x = left; x <= right; x++)
 		{
-			if (x < 0 || x >= MAP_CHIP_X_NUM) continue;
+			if (x < 0 || x >= x_num) continue;
 
-			MapChipData mapChipData = GetMapChipData(x, y);
+			MapChipData mapChipData = GetCurrentMapChipData(x, y);
 			switch (mapChipData.mapChip)
 			{
 			case NORMAL_BLOCK_L:
@@ -242,5 +228,60 @@ void ChceckMapGrassRatCollision()
 			}
 		}
 	}
-
 }
+
+
+MapChipData GetCurrentMapChipData(int x, int y)
+{
+	MapChipData mapChipData;
+
+	switch (GetNowScene())
+	{
+	case SCENE_PLAY:
+		mapChipData = GetMapChipData(x, y);
+		break;
+	case SCENE_BOSS1:
+		mapChipData = GetBoss1MapChipData(x, y);
+		break;
+	}
+
+	return mapChipData;
+}
+
+
+
+int GetCurrentMapChipDataXNum()
+{
+	int num;
+
+	switch (GetNowScene())
+	{
+	case SCENE_PLAY:
+		num = MAP_CHIP_X_NUM;
+		break;
+	case SCENE_BOSS1:
+		num = BOSS1_MAP_CHIP_X_NUM;
+		break;
+	}
+
+	return num;
+}
+
+
+int GetCurrentMapChipDataYNum()
+{
+	int num;
+
+	switch (GetNowScene())
+	{
+	case SCENE_PLAY:
+		num = MAP_CHIP_Y_NUM;
+		break;
+	case SCENE_BOSS1:
+		num = BOSS1_MAP_CHIP_Y_NUM;
+		break;
+	}
+
+	return num;
+}
+

@@ -11,12 +11,30 @@
 
 void InitPlay2Scene()
 {
+	InitBackGround();
 
+	InitPlayer();
+
+	InitEnemy();
+
+	InitSkill();
+
+	InitMap();
+
+	InitCamera();
 }
 
 void LoadPlay2Scene()
 {
+	LoadBackGround("Data/Map2/魔界.png", BACK_GROUND_LAYER_1);
 
+	LoadPlayer();
+
+	LoadEnemy();
+
+	LoadSkill();
+
+	LoadMap();
 }
 
 void StartPlay2Scene()

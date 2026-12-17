@@ -4,9 +4,6 @@
     <Filter Include="Source">
       <UniqueIdentifier>{8afb1c21-e474-469f-bf9c-6faef5f88cd3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\TestMap">
-      <UniqueIdentifier>{cb780598-d7cb-4fdb-a553-15b7c9ce0a4d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source\GameSetting">
       <UniqueIdentifier>{8ff9d5e2-8732-4c9d-a537-289184233bfb}</UniqueIdentifier>
     </Filter>
@@ -61,19 +58,22 @@
     <Filter Include="Source\Scene\Play2">
       <UniqueIdentifier>{3d314994-31ea-41ce-a95c-9e8e33023878}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Map">
+      <UniqueIdentifier>{cb780598-d7cb-4fdb-a553-15b7c9ce0a4d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Sourse\Main.cpp">
       <Filter>Source</Filter>
     </ClCompile>
     <ClCompile Include="Sourse\TestMap\Block.cpp">
-      <Filter>Source\TestMap</Filter>
+      <Filter>Source\Map</Filter>
     </ClCompile>
     <ClCompile Include="Sourse\TestMap\MapChip.cpp">
-      <Filter>Source\TestMap</Filter>
+      <Filter>Source\Map</Filter>
     </ClCompile>
     <ClCompile Include="Sourse\TestMap\MapManager.cpp">
-      <Filter>Source\TestMap</Filter>
+      <Filter>Source\Map</Filter>
     </ClCompile>
     <ClCompile Include="Sourse\Scene\SceneManager.cpp">
       <Filter>Source\Scene</Filter>
@@ -127,27 +127,27 @@
       <Filter>Source\Scene\BOSS1</Filter>
     </ClCompile>
     <ClCompile Include="Sourse\TestMap\Boss1MapChip.cpp">
-      <Filter>Source\TestMap</Filter>
+      <Filter>Source\Map</Filter>
     </ClCompile>
     <ClCompile Include="Sourse\Scene\Play2\Play2Scene.cpp">
       <Filter>Source\Scene\Play2</Filter>
     </ClCompile>
     <ClCompile Include="Sourse\TestMap\Map2Chip.cpp">
-      <Filter>Source\TestMap</Filter>
+      <Filter>Source\Map</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Sourse\TestMap\Block.h">
-      <Filter>Source\TestMap</Filter>
+      <Filter>Source\Map</Filter>
     </ClInclude>
     <ClInclude Include="Sourse\TestMap\MapChip.h">
-      <Filter>Source\TestMap</Filter>
+      <Filter>Source\Map</Filter>
     </ClInclude>
     <ClInclude Include="Sourse\TestMap\MapManager.h">
-      <Filter>Source\TestMap</Filter>
+      <Filter>Source\Map</Filter>
     </ClInclude>
     <ClInclude Include="Sourse\TestMap\MapParameter.h">
-      <Filter>Source\TestMap</Filter>
+      <Filter>Source\Map</Filter>
     </ClInclude>
     <ClInclude Include="Sourse\GameSetting\GameSetting.h">
       <Filter>Source\GameSetting</Filter>
@@ -207,13 +207,13 @@
       <Filter>Source\Scene\BOSS1</Filter>
     </ClInclude>
     <ClInclude Include="Sourse\TestMap\Boss1MapChip.h">
-      <Filter>Source\TestMap</Filter>
+      <Filter>Source\Map</Filter>
     </ClInclude>
     <ClInclude Include="Sourse\Scene\Play2\Play2Scene.h">
       <Filter>Source\Scene\Play2</Filter>
     </ClInclude>
     <ClInclude Include="Sourse\TestMap\Map2Chip.h">
-      <Filter>Source\TestMap</Filter>
+      <Filter>Source\Map</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

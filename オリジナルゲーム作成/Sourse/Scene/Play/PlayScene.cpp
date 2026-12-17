@@ -4,7 +4,6 @@
 #include "../../Player/Player.h"
 #include "../../BackGround/BackGround.h"
 #include "../../Enemy/EnemyManager.h"
-#include "../../BackGround/BackGround.h"
 #include "../../Skill/Skill.h"
 #include "../../Camera/Camera.h"
 #include "../../Collision/Collision.h"

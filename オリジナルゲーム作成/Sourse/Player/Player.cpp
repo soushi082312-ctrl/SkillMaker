@@ -381,63 +381,6 @@ void PlayerHitNormalBlockY(MapChipData mapChipData)
 	}
 }
 
-void PlayerHitNormalBlockX(Boss1MapChipData boss1mapChipData)
-{
-	PlayerData player = g_PlayerData;
-	BlockData* block = boss1mapChipData.data;
-	const float POS_OFFSET = PLAYER_MAP_COLLISION_OFFSET;
-	const float SIZE_OFFSET = PLAYER_MAP_COLLISION_OFFSET * 2;
-
-	player.isTurn = g_PrevPlayerData.isTurn;
-
-	player.pos.x = g_PlayerData.pos.x;
-	player.pos.y = g_PrevPlayerData.pos.y;
-
-	float x, y, w, h;
-	CalcBoxCollision(player, x, y, w, h);
-
-	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET, block->pos.x, block->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
-	{
-		if (player.move.x > 0.0f)
-		{
-			g_PlayerData.pos.x -= (x + w) - block->pos.x;
-		}
-		else if (player.move.x < 0.0f)
-		{
-			g_PlayerData.pos.x += (block->pos.x + MAP_CHIP_WIDTH) - x;
-		}
-	}
-}
-
-void PlayerHitNormalBlockY(Boss1MapChipData boss1mapChipData)
-{
-	PlayerData player = g_PlayerData;
-	BlockData* block = boss1mapChipData.data;
-	const float POS_OFFSET = PLAYER_MAP_COLLISION_OFFSET;
-	const float SIZE_OFFSET = PLAYER_MAP_COLLISION_OFFSET * 2;
-
-	player.isTurn = g_PrevPlayerData.isTurn;
-
-	float x, y, w, h;
-	CalcBoxCollision(player, x, y, w, h);
-
-	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET,
-		block->pos.x, block->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
-	{
-		g_PlayerData.move.y = 0.0f;
-
-		if (player.move.y > 0.0f)
-		{
-			g_PlayerData.pos.y -= (y + h) - block->pos.y;
-			g_PlayerData.isAir = false;
-		}
-		else if (player.move.y < 0.0f)
-		{
-			g_PlayerData.pos.y += (block->pos.y + MAP_CHIP_WIDTH) - y;
-		}
-	}
-}
-
 void StartPlayerAnimation(PlayerAnimationType anim)
 {
 	if (anim == g_PlayerData.playAnim) return;

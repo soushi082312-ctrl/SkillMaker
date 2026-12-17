@@ -4,7 +4,7 @@
 #include "MapParameter.h"
 #include "Block.h"
 
-Boss1MapChipData g_Boss1MapChip[BOSS1_MAP_CHIP_Y_NUM][BOSS1_MAP_CHIP_X_NUM] = { 0 };
+MapChipData g_Boss1MapChip[BOSS1_MAP_CHIP_Y_NUM][BOSS1_MAP_CHIP_X_NUM] = { 0 };
 
 void LoadBoss1MapChipData()
 {
@@ -38,7 +38,7 @@ void CreateBoss1Map()
 	}
 }
 
-Boss1MapChipData GetBoss1MapChipData(int x, int y)
+MapChipData GetBoss1MapChipData(int x, int y)
 {
 	return g_Boss1MapChip[y][x];
 }

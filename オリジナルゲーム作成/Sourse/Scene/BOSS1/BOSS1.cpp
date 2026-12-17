@@ -5,7 +5,6 @@
 #include "../../Player/Player.h"
 #include "../../BackGround/BackGround.h"
 #include "../../Enemy/EnemyManager.h"
-#include "../../BackGround/BackGround.h"
 #include "../../Skill/Skill.h"
 #include "../../Camera/Camera.h"
 #include "../../Collision/Collision.h"
@@ -46,7 +45,7 @@ void StartBoss1Scene()
 
 	StartEnemy();
 
-	StartMap();
+	StartBoss1Map();
 }
 
 void StepBoss1Scene()

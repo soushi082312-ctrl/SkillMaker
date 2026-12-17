@@ -16,6 +16,7 @@ enum MapChipType
 	NORMAL_BLOCK_C,
 	NORMAL_BLOCK_R,
 	WOODEN_BOX,
+	NEXT_STAGE = 10,
 	INVISIBLE_BLOCK = 99,
 	BLOCK_TYPE_MAX,
 };
@@ -31,12 +32,6 @@ struct BlockData
 };
 
 struct MapChipData
-{
-	int mapChip;
-	BlockData* data;
-};
-
-struct Boss1MapChipData
 {
 	int mapChip;
 	BlockData* data;
