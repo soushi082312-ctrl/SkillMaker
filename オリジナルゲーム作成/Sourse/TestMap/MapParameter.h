@@ -2,7 +2,7 @@
 #include "DxLib.h"
 
 #define BLOCK_MAX 1024
-#define MAP_CHIP_X_NUM (104)
+#define MAP_CHIP_X_NUM (156)
 #define MAP_CHIP_Y_NUM (18)
 #define BOSS1_MAP_CHIP_X_NUM (26)
 #define BOSS1_MAP_CHIP_Y_NUM (18)
@@ -15,7 +15,7 @@ enum MapChipType
 	NORMAL_BLOCK_L,
 	NORMAL_BLOCK_C,
 	NORMAL_BLOCK_R,
-	WOODEN_BOX,
+	WOODEN_BLOCK,
 	NEXT_STAGE = 10,
 	INVISIBLE_BLOCK = 99,
 	BLOCK_TYPE_MAX,

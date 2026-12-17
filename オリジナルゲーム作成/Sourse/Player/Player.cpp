@@ -328,6 +328,10 @@ void PlayerHitNormalBlockX(MapChipData mapChipData)
 {
 	PlayerData player = g_PlayerData;
 	BlockData* block = mapChipData.data;
+	if (block->active == false)
+	{
+		return;
+	}
 	const float POS_OFFSET = PLAYER_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = PLAYER_MAP_COLLISION_OFFSET * 2;
 
@@ -356,6 +360,10 @@ void PlayerHitNormalBlockY(MapChipData mapChipData)
 {
 	PlayerData player = g_PlayerData;
 	BlockData* block = mapChipData.data;
+	if (block->active == false)
+	{
+		return;
+	}
 	const float POS_OFFSET = PLAYER_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = PLAYER_MAP_COLLISION_OFFSET * 2;
 

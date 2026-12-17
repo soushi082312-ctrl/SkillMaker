@@ -4,6 +4,7 @@
 #include "../Enemy/Slime/Slime.h"
 #include "../Enemy/GrassRat/GrassRat.h"
 #include "../Camera/Camera.h"
+#include "../TestMap/Block.h"
 
 #define ATTACK_MAX (1)
 
@@ -89,6 +90,28 @@ void CheckAttackGrassRatCollision()
 		if (attack->active)
 		{
 			GrassRatHitAttack(attack);
+		}
+	}
+}
+
+void CheckAttackWoodenBlockCollision()
+{
+	AttackData* attack = g_AttackData;
+	for (int i = 0; i < ATTACK_MAX; i++, attack++)
+	{
+		if (attack->active)
+		{
+			BlockData* block = GetBlocks();
+			for (int i = 0; i < BLOCK_MAX; i++, block++)
+			{
+				if (block->active && block->type == WOODEN_BLOCK)
+				{
+					if (CheckSquareSquare(attack->pos.x, attack->pos.y, attack->width, attack->height, block->pos.x, block->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
+					{
+						block->active = false;
+					}
+				}
+			}
 		}
 	}
 }

@@ -77,4 +77,5 @@ void CheckCollision()
 	
 	CheckAttackSlimeCollision();
 	CheckAttackGrassRatCollision();
+	CheckAttackWoodenBlockCollision();
 }

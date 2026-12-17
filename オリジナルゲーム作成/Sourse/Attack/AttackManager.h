@@ -24,3 +24,4 @@ void RequestAttack(int timer, VECTOR pos, int width, int height);
 
 void CheckAttackSlimeCollision();
 void CheckAttackGrassRatCollision();
+void CheckAttackWoodenBlockCollision();

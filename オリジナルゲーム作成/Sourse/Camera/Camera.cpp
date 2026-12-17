@@ -19,17 +19,17 @@ void StepCamera()
 	PlayerData player = GetPlayer();
 
 	// 横方向のブロックの数
-	int BlockNum = 104;
+	int BlockNum = MAP_CHIP_X_NUM;
 
 	Scene scene = GetNowScene();
 
 	if (scene == SCENE_BOSS1)
 	{
-		BlockNum = 26;
+		BlockNum = BOSS1_MAP_CHIP_X_NUM - 2;
 	}
 	else if (scene == SCENE_PLAY)
 	{
-		BlockNum = 102;
+		BlockNum = MAP_CHIP_X_NUM - 2;
 	}
 
 	if (player.pos.x < CAMERA_SCROLL_SRART_X)
