@@ -39,7 +39,11 @@ void LoadPlay2Scene()
 
 void StartPlay2Scene()
 {
+	StartPlayer();
 
+	StartEnemy();
+
+	StartMap();
 }
 
 void StepPlay2Scene()
