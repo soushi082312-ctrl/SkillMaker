@@ -210,7 +210,7 @@ void StepPlayer()
 			vec = VGet(g_PlayerData.pos.x + 100, g_PlayerData.pos.y, 0.0f);
 		}
 
-		RequestAttack(3, vec, 100, 100);
+		RequestAttack(8, vec, 100, 100);
 
 		StartPlayerAnimation(PLAYER_ANIM_ATTACK);
 	}

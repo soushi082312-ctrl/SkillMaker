@@ -32,158 +32,195 @@ const GrassRatAnimationParam GRASSRAT_ANIM_PARAM[GRASSRAT_ANIM_MAX] =
 
 #define GRASSRAT_ATTACK_DAMAGE (10)
 
-GrassRatData g_GrassRatData = { 0 };
+GrassRatData g_GrassRatData[GRASSRAT_MAX] = {0};
 GrassRatData g_PrevGrassRatData = { 0 };
 
-void StartGrassRatAnimation(GrassRatAnimationType anim);
-void UpdateGrassRatAnimation();
+void StartGrassRatAnimation(GrassRatAnimationType anim, GrassRatData* grassrat);
+void UpdateGrassRatAnimation(GrassRatData* grassrat);
 void CalcBoxCollision(GrassRatData grassrat, float& x, float& y, float& w, float& h);
 
 void InitGrassRat()
 {
-	g_GrassRatData.pos.x = GRASSRAT_DEFAULT_POS_X;
-	g_GrassRatData.pos.y = GRASSRAT_DEFAULT_POS_Y;
-	g_GrassRatData.move.x = 0.0f;
-	g_GrassRatData.move.y = 0.0f;
-	g_GrassRatData.active = false;
-	g_GrassRatData.handle = 0;
-	g_GrassRatData.hp = 0;
-	g_GrassRatData.hpTimer = 0;
-	g_GrassRatData.grassratAnim = GRASSRAT_ANIM_NONE;
-
-	for (int i = 0; i < GRASSRAT_ANIM_MAX; i++)
+	GrassRatData* grassrat = g_GrassRatData;
+	for (int i = 0; i < GRASSRAT_MAX; i++, grassrat++)
 	{
-		InitAnimation(&g_GrassRatData.animation[i]);
-	}
+		grassrat->pos.x = 0.0f;
+		grassrat->pos.y = 0.0f;
+		grassrat->move.x = 0.0f;
+		grassrat->move.y = 0.0f;
+		grassrat->active = false;
+		grassrat->handle = 0;
+		grassrat->hp = 0;
+		grassrat->hpTimer = 0;
+		grassrat->grassratAnim = GRASSRAT_ANIM_NONE;
 
-	memset(&g_GrassRatData.boxCollision, 0, sizeof(g_GrassRatData.boxCollision));
+		for (int i = 0; i < GRASSRAT_ANIM_MAX; i++)
+		{
+			InitAnimation(&grassrat->animation[i]);
+		}
+
+		memset(&grassrat->boxCollision, 0, sizeof(grassrat->boxCollision));
+	}
 }
 
 void LoadGrassRat()
 {
-	g_GrassRatData.animation[GRASSRAT_ANIM_RUN].handle = LoadGraph("Data/Enemy/GrassRat/GrassRat.png");
+	GrassRatData* grassrat = g_GrassRatData;
+	for (int i = 0; i < GRASSRAT_MAX; i++, grassrat++)
+	{
+		grassrat->animation[GRASSRAT_ANIM_RUN].handle = LoadGraph("Data/Enemy/GrassRat/GrassRat.png");
+	}
 }
 
 void StartGrassRat()
 {
-	g_GrassRatData.active = true;
-
-	g_GrassRatData.boxCollision.pos.x = GRASSRAT_BOX_COLLISION_OFFSET_X;
-	g_GrassRatData.boxCollision.pos.y = GRASSRAT_BOX_COLLISION_OFFSET_Y;
-	g_GrassRatData.boxCollision.width = GRASSRAT_BOX_COLLISION_WIDTH;
-	g_GrassRatData.boxCollision.height = GRASSRAT_BOX_COLLISION_HEIGHT;
-
-	g_GrassRatData.hp = GRASSRAT_HP;
-	g_GrassRatData.attack = GRASSRAT_ATTACK_DAMAGE;
 }
 
 void StepGrassRat()
 {
-	if (!g_GrassRatData.active)
+	GrassRatData* grassrat = g_GrassRatData;
+	for (int i = 0; i < GRASSRAT_MAX; i++, grassrat++)
 	{
-		return;
-	}
+		if (!grassrat->active)
+		{
+			return;
+		}
 
-	if (g_GrassRatData.isTurn)
-	{
-		g_GrassRatData.move.x = GRASSRAT_MOVE_SPEED;
-	}
-	else
-	{
-		g_GrassRatData.move.x = -GRASSRAT_MOVE_SPEED;
-	}
+		if (grassrat->isTurn)
+		{
+			grassrat->move.x = GRASSRAT_MOVE_SPEED;
+		}
+		else
+		{
+			grassrat->move.x = -GRASSRAT_MOVE_SPEED;
+		}
 
-	g_PrevGrassRatData = g_GrassRatData;
 
-	g_GrassRatData.move.y += GRASSRAT_GRAVITY;
+		grassrat->move.y += GRASSRAT_GRAVITY;
 
-	if (g_GrassRatData.hpTimer == 0)
-	{
-		StartGrassRatAnimation(GRASSRAT_ANIM_RUN);
+		if (grassrat->hpTimer == 0)
+		{
+			StartGrassRatAnimation(GRASSRAT_ANIM_RUN, grassrat);
+		}
 	}
 }
 
 void UpdateGrassRat()
 {
-	if (g_GrassRatData.move.y < 0.0f || g_GrassRatData.move.y > GRASSRAT_GRAVITY)
+	GrassRatData* grassrat = g_GrassRatData;
+	for (int i = 0; i < GRASSRAT_MAX; i++, grassrat++)
 	{
-		g_GrassRatData.isAir = true;
-	}
-
-	g_GrassRatData.pos.x += g_GrassRatData.move.x;
-	g_GrassRatData.pos.y += g_GrassRatData.move.y;
-
-
-
-	if (g_GrassRatData.hpTimer > 0)
-	{
-		g_GrassRatData.hpTimer--;
-
-		if (g_GrassRatData.hpTimer == 0)
+		if (grassrat->move.y < 0.0f || grassrat->move.y > GRASSRAT_GRAVITY)
 		{
-			g_GrassRatData.active = false;
+			grassrat->isAir = true;
 		}
-	}
 
-	UpdateGrassRatAnimation();
+		grassrat->pos.x += grassrat->move.x;
+		grassrat->pos.y += grassrat->move.y;
+
+
+
+		if (grassrat->hpTimer > 0)
+		{
+			grassrat->hpTimer--;
+
+			if (grassrat->hpTimer == 0)
+			{
+				grassrat->active = false;
+			}
+		}
+
+		UpdateGrassRatAnimation(grassrat);
+	}
 }
 
 void DrawGrassRat()
 {
-	if (!g_GrassRatData.active) return;
+	GrassRatData* grassrat = g_GrassRatData;
+	for (int i = 0; i < GRASSRAT_MAX; i++, grassrat++)
+	{
+		if (!grassrat->active) return;
 
-	CameraData camera = GetCamera();
+		CameraData camera = GetCamera();
 
-	GrassRatAnimationType animType = g_GrassRatData.grassratAnim;
-	AnimationData* animData = &g_GrassRatData.animation[animType];
-	DrawAnimation(animData, g_GrassRatData.pos.x - camera.pos.x, g_GrassRatData.pos.y - camera.pos.y, !g_GrassRatData.isTurn);
+		GrassRatAnimationType animType = grassrat->grassratAnim;
+		AnimationData* animData = &grassrat->animation[animType];
+		DrawAnimation(animData, grassrat->pos.x - camera.pos.x, grassrat->pos.y - camera.pos.y, !grassrat->isTurn);
+	}
 }
 
 void FinGrassRat()
 {
-	for (int i = 0; i < GRASSRAT_ANIM_MAX; i++)
+	GrassRatData* grassrat = g_GrassRatData;
+	for (int i = 0; i < GRASSRAT_MAX; i++, grassrat++)
 	{
-		DeleteGraph(g_GrassRatData.animation[i].handle);
+		for (int i = 0; i < GRASSRAT_ANIM_MAX; i++)
+		{
+			DeleteGraph(grassrat->animation[i].handle);
+		}
 	}
 }
 
-GrassRatData GetGrassRat()
+GrassRatData* GetGrassRat()
 {
 	return g_GrassRatData;
 }
 
-void GrassRatHitNormalBlockX(MapChipData mapChipData)
+void CreateGrassRat(VECTOR pos)
 {
-	GrassRatData grassrat = g_GrassRatData;
-	BlockData* block = mapChipData.data;
-	const float POS_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET;
-	const float SIZE_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET * 2;
-
-
-	grassrat.pos.x = g_GrassRatData.pos.x;
-	grassrat.pos.y = g_PrevGrassRatData.pos.y;
-
-	float x, y, w, h;
-	CalcBoxCollision(grassrat, x, y, w, h);
-
-	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET, block->pos.x, block->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
+	GrassRatData* grassrat = g_GrassRatData;
+	for (int i = 0; i < GRASSRAT_MAX; i++, grassrat++)
 	{
-		if (grassrat.move.x > 0.0f)
+		if (!grassrat->active)
 		{
-			g_GrassRatData.pos.x -= (x + w) - block->pos.x;
-			g_GrassRatData.isTurn = false;
-		}
-		else if (grassrat.move.x < 0.0f)
-		{
-			g_GrassRatData.pos.x += (block->pos.x + MAP_CHIP_WIDTH) - x;
-			g_GrassRatData.isTurn = true;
+			grassrat->active = true;
+			grassrat->pos.x = pos.x;
+			grassrat->pos.y = pos.y;
+			grassrat->boxCollision.pos.x = GRASSRAT_BOX_COLLISION_OFFSET_X;
+			grassrat->boxCollision.pos.y = GRASSRAT_BOX_COLLISION_OFFSET_Y;
+			grassrat->boxCollision.width = GRASSRAT_BOX_COLLISION_WIDTH;
+			grassrat->boxCollision.height = GRASSRAT_BOX_COLLISION_HEIGHT;
+
+			grassrat->hp = GRASSRAT_HP;
+			grassrat->attack = GRASSRAT_ATTACK_DAMAGE;
 		}
 	}
 }
 
-void GrassRatHitNormalBlockY(MapChipData mapChipData)
+void GrassRatHitNormalBlockX(MapChipData mapChipData, GrassRatData* grassrat)
 {
-	GrassRatData grassrat = g_GrassRatData;
+
+	GrassRatData wk = *grassrat;
+	BlockData* block = mapChipData.data;
+	const float POS_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET;
+	const float SIZE_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET * 2;
+
+
+	wk.pos.x = grassrat->pos.x;
+	wk.pos.y = grassrat->prevPos.y;
+
+	float x, y, w, h;
+	CalcBoxCollision(wk, x, y, w, h);
+
+	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET, block->pos.x, block->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
+	{
+		if (wk.move.x > 0.0f)
+		{
+			grassrat->pos.x -= (x + w) - block->pos.x;
+			grassrat->isTurn = false;
+		}
+		else if (wk.move.x < 0.0f)
+		{
+			grassrat->pos.x += (block->pos.x + MAP_CHIP_WIDTH) - x;
+			grassrat->isTurn = true;
+		}
+	}
+	
+}
+
+void GrassRatHitNormalBlockY(MapChipData mapChipData, GrassRatData* grassrat)
+{
+	GrassRatData wk = *grassrat;
 	BlockData* block = mapChipData.data;
 	const float POS_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET * 2;
@@ -191,41 +228,41 @@ void GrassRatHitNormalBlockY(MapChipData mapChipData)
 
 
 	float x, y, w, h;
-	CalcBoxCollision(grassrat, x, y, w, h);
+	CalcBoxCollision(wk, x, y, w, h);
 
 	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET,
 		block->pos.x, block->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
 	{
-		g_GrassRatData.move.y = 0.0f;
+		grassrat->move.y = 0.0f;
 
-		if (grassrat.move.y > 0.0f)
+		if (wk.move.y > 0.0f)
 		{
-			g_GrassRatData.pos.y -= (y + h) - block->pos.y;
-			g_GrassRatData.isAir = false;
+			grassrat->pos.y -= (y + h) - block->pos.y;
+			grassrat->isAir = false;
 		}
-		else if (grassrat.move.y < 0.0f)
+		else if (wk.move.y < 0.0f)
 		{
-			g_GrassRatData.pos.y += (block->pos.y + MAP_CHIP_WIDTH) - y;
+			grassrat->pos.y += (block->pos.y + MAP_CHIP_WIDTH) - y;
 		}
 	}
 }
 
-void StartGrassRatAnimation(GrassRatAnimationType anim)
+void StartGrassRatAnimation(GrassRatAnimationType anim, GrassRatData* grassrat)
 {
-	if (anim == g_GrassRatData.grassratAnim) return;
+	if (anim == grassrat->grassratAnim) return;
 
-	g_GrassRatData.grassratAnim = anim;
+	grassrat->grassratAnim = anim;
 
-	AnimationData* animData = &g_GrassRatData.animation[anim];
+	AnimationData* animData = &grassrat->animation[anim];
 	GrassRatAnimationParam animParam = GRASSRAT_ANIM_PARAM[anim];
 
-	StartAnimation(animData, g_GrassRatData.pos.x, g_GrassRatData.pos.y, animParam.interval, animParam.frameNum, animParam.width, animParam.height, true);
+	StartAnimation(animData, grassrat->pos.x, grassrat->pos.y, animParam.interval, animParam.frameNum, animParam.width, animParam.height, true);
 }
 
-void UpdateGrassRatAnimation()
+void UpdateGrassRatAnimation(GrassRatData* grassrat)
 {
-	GrassRatAnimationType animType = g_GrassRatData.grassratAnim;
-	AnimationData* animData = &g_GrassRatData.animation[animType];
+	GrassRatAnimationType animType = grassrat->grassratAnim;
+	AnimationData* animData = &grassrat->animation[animType];
 	UpdateAnimation(animData);
 }
 
@@ -237,34 +274,38 @@ void CalcBoxCollision(GrassRatData slime, float& x, float& y, float& w, float& h
 	h = slime.boxCollision.height;
 }
 
-void GrassRatHitAttackDamage()
+void GrassRatHitAttackDamage(GrassRatData* grassrat)
 {
-	g_GrassRatData.hp = g_GrassRatData.hp - 10;
+	grassrat->hp = grassrat->hp - 10;
 
-	if (g_GrassRatData.hp <= 0)
+	if (grassrat->hp <= 0)
 	{
-		g_GrassRatData.hpTimer = 40;
+		grassrat->hpTimer = 40;
 
 	}
 }
 
 void GrassRatHitAttack(AttackData* attack)
 {
-	GrassRatData grassrat = g_GrassRatData;
-	const float POS_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET;
-	const float SIZE_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET * 2;
-
-
-	grassrat.pos.x = g_GrassRatData.pos.x;
-	grassrat.pos.y = g_GrassRatData.pos.y;
-
-	float x, y, w, h;
-	CalcBoxCollision(grassrat, x, y, w, h);
-
-	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET, attack->pos.x, attack->pos.y, attack->width, attack->height))
+	GrassRatData* grassrat = g_GrassRatData;
+	for (int i = 0; i < GRASSRAT_MAX; i++, grassrat++)
 	{
-		GrassRatHitAttackDamage();
+		GrassRatData wk = *grassrat;
+		const float POS_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET;
+		const float SIZE_OFFSET = GRASSRAT_MAP_COLLISION_OFFSET * 2;
 
-		attack->active = false;
+
+		wk.pos.x = grassrat->pos.x;
+		wk.pos.y = grassrat->pos.y;
+
+		float x, y, w, h;
+		CalcBoxCollision(wk, x, y, w, h);
+
+		if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET, attack->pos.x, attack->pos.y, attack->width, attack->height))
+		{
+			GrassRatHitAttackDamage(grassrat);
+
+			attack->active = false;
+		}
 	}
 }

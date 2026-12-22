@@ -113,118 +113,127 @@ void ChceckMapPlayerCollision()
 
 void ChceckMapSlimeCollision()
 {
-	SlimeData slime = GetSlime();
-	int slimeX = (int)(slime.pos.x / MAP_CHIP_WIDTH);
-	int slimeY = (int)((slime.pos.y + SLIME_HEIGHT) / MAP_CHIP_HEIGHT);
-	int left = slimeX - CHECK_ROUND_NUM;
-	int top = slimeY - CHECK_ROUND_NUM;
-	int right = slimeX + CHECK_ROUND_NUM;
-	int bottom = slimeY + CHECK_ROUND_NUM;
-
-	int x_num = GetCurrentMapChipDataXNum();
-	int y_num = GetCurrentMapChipDataYNum();
-
-	for (int y = top; y <= bottom; y++)
+	SlimeData* slime = GetSlime();
+	for (int i = 0; i < SLIME_MAX; i++, slime++)
 	{
-		if (y < 0 || y >= y_num) continue;
+		int slimeX = (int)(slime->pos.x / MAP_CHIP_WIDTH);
+		int slimeY = (int)((slime->pos.y + SLIME_HEIGHT) / MAP_CHIP_HEIGHT);
+		int left = slimeX - CHECK_ROUND_NUM;
+		int top = slimeY - CHECK_ROUND_NUM;
+		int right = slimeX + CHECK_ROUND_NUM;
+		int bottom = slimeY + CHECK_ROUND_NUM;
 
-		for (int x = left; x <= right; x++)
+		int x_num = GetCurrentMapChipDataXNum();
+		int y_num = GetCurrentMapChipDataYNum();
+
+		for (int y = top; y <= bottom; y++)
 		{
-			if (x < 0 || x >= x_num) continue;
+			if (y < 0 || y >= y_num) continue;
 
-			MapChipData mapChipData = GetCurrentMapChipData(x, y);
-
-			switch (mapChipData.mapChip)
+			for (int x = left; x <= right; x++)
 			{
-			case NORMAL_BLOCK_L:
-			case NORMAL_BLOCK_C:
-			case NORMAL_BLOCK_R:
-			case WOODEN_BLOCK:
-			case INVISIBLE_BLOCK:
-				SlimeHitNormalBlockX(mapChipData);
-				break;
+				if (x < 0 || x >= x_num) continue;
+
+				MapChipData mapChipData = GetCurrentMapChipData(x, y);
+
+				switch (mapChipData.mapChip)
+				{
+				case NORMAL_BLOCK_L:
+				case NORMAL_BLOCK_C:
+				case NORMAL_BLOCK_R:
+				case WOODEN_BLOCK:
+				case INVISIBLE_ENEMY_WALL:
+				case INVISIBLE_BLOCK:
+					SlimeHitNormalBlockX(mapChipData, slime);
+					break;
+				}
+			}
+		}
+
+		for (int y = top; y <= bottom; y++)
+		{
+			if (y < 0 || y >= y_num) continue;
+
+			for (int x = left; x <= right; x++)
+			{
+				if (x < 0 || x >= x_num) continue;
+
+				MapChipData mapChipData = GetCurrentMapChipData(x, y);
+				switch (mapChipData.mapChip)
+				{
+				case NORMAL_BLOCK_L:
+				case NORMAL_BLOCK_C:
+				case NORMAL_BLOCK_R:
+				case WOODEN_BLOCK:
+				case INVISIBLE_ENEMY_WALL:
+				case INVISIBLE_BLOCK:
+					SlimeHitNormalBlockY(mapChipData, slime);
+					break;
+				}
 			}
 		}
 	}
-
-	for (int y = top; y <= bottom; y++)
-	{
-		if (y < 0 || y >= y_num) continue;
-
-		for (int x = left; x <= right; x++)
-		{
-			if (x < 0 || x >= x_num) continue;
-
-			MapChipData mapChipData = GetCurrentMapChipData(x, y);
-			switch (mapChipData.mapChip)
-			{
-			case NORMAL_BLOCK_L:
-			case NORMAL_BLOCK_C:
-			case NORMAL_BLOCK_R:
-			case WOODEN_BLOCK:
-			case INVISIBLE_BLOCK:
-				SlimeHitNormalBlockY(mapChipData);
-				break;
-			}
-		}
-	}
-
 }
 
 void ChceckMapGrassRatCollision()
 {
-	GrassRatData grassrat = GetGrassRat();
-	int grassratX = (int)(grassrat.pos.x / MAP_CHIP_WIDTH);
-	int grassratY = (int)((grassrat.pos.y + GRASSRAT_HEIGHT) / MAP_CHIP_HEIGHT);
-	int left = grassratX - CHECK_ROUND_NUM;
-	int top = grassratY - CHECK_ROUND_NUM;
-	int right = grassratX + CHECK_ROUND_NUM;
-	int bottom = grassratY + CHECK_ROUND_NUM;
-
-	int x_num = GetCurrentMapChipDataXNum();
-	int y_num = GetCurrentMapChipDataYNum();
-
-	for (int y = top; y <= bottom; y++)
+	GrassRatData* grassrat = GetGrassRat();
+	for (int i = 0; i < GRASSRAT_MAX; i++, grassrat++)
 	{
-		if (y < 0 || y >= y_num) continue;
+		int grassratX = (int)(grassrat->pos.x / MAP_CHIP_WIDTH);
+		int grassratY = (int)((grassrat->pos.y + GRASSRAT_HEIGHT) / MAP_CHIP_HEIGHT);
+		int left = grassratX - CHECK_ROUND_NUM;
+		int top = grassratY - CHECK_ROUND_NUM;
+		int right = grassratX + CHECK_ROUND_NUM;
+		int bottom = grassratY + CHECK_ROUND_NUM;
 
-		for (int x = left; x <= right; x++)
+		int x_num = GetCurrentMapChipDataXNum();
+		int y_num = GetCurrentMapChipDataYNum();
+
+		for (int y = top; y <= bottom; y++)
 		{
-			if (x < 0 || x >= x_num) continue;
+			if (y < 0 || y >= y_num) continue;
 
-			MapChipData mapChipData = GetCurrentMapChipData(x, y);
-			switch (mapChipData.mapChip)
+			for (int x = left; x <= right; x++)
 			{
-			case NORMAL_BLOCK_L:
-			case NORMAL_BLOCK_C:
-			case NORMAL_BLOCK_R:
-			case WOODEN_BLOCK:
-			case INVISIBLE_BLOCK:
-				GrassRatHitNormalBlockX(mapChipData);
-				break;
+				if (x < 0 || x >= x_num) continue;
+
+				MapChipData mapChipData = GetCurrentMapChipData(x, y);
+				switch (mapChipData.mapChip)
+				{
+				case NORMAL_BLOCK_L:
+				case NORMAL_BLOCK_C:
+				case NORMAL_BLOCK_R:
+				case WOODEN_BLOCK:
+				case INVISIBLE_ENEMY_WALL:
+				case INVISIBLE_BLOCK:
+					GrassRatHitNormalBlockX(mapChipData, grassrat);
+					break;
+				}
 			}
+
 		}
 
-	}
-
-	for (int y = top; y <= bottom; y++)
-	{
-		if (y < 0 || y >= y_num) continue;
-
-		for (int x = left; x <= right; x++)
+		for (int y = top; y <= bottom; y++)
 		{
-			if (x < 0 || x >= x_num) continue;
+			if (y < 0 || y >= y_num) continue;
 
-			MapChipData mapChipData = GetCurrentMapChipData(x, y);
-			switch (mapChipData.mapChip)
+			for (int x = left; x <= right; x++)
 			{
-			case NORMAL_BLOCK_L:
-			case NORMAL_BLOCK_C:
-			case NORMAL_BLOCK_R:
-			case WOODEN_BLOCK:
-			case INVISIBLE_BLOCK:
-				GrassRatHitNormalBlockY(mapChipData);
-				break;
+				if (x < 0 || x >= x_num) continue;
+
+				MapChipData mapChipData = GetCurrentMapChipData(x, y);
+				switch (mapChipData.mapChip)
+				{
+				case NORMAL_BLOCK_L:
+				case NORMAL_BLOCK_C:
+				case NORMAL_BLOCK_R:
+				case WOODEN_BLOCK:
+				case INVISIBLE_ENEMY_WALL:
+				case INVISIBLE_BLOCK:
+					GrassRatHitNormalBlockY(mapChipData, grassrat);
+					break;
+				}
 			}
 		}
 	}
@@ -233,7 +242,7 @@ void ChceckMapGrassRatCollision()
 
 MapChipData GetCurrentMapChipData(int x, int y)
 {
-	MapChipData mapChipData;
+	MapChipData mapChipData = { 0 };
 
 	switch (GetNowScene())
 	{
@@ -252,7 +261,7 @@ MapChipData GetCurrentMapChipData(int x, int y)
 
 int GetCurrentMapChipDataXNum()
 {
-	int num;
+	int num = 0;
 
 	switch (GetNowScene())
 	{
@@ -270,7 +279,7 @@ int GetCurrentMapChipDataXNum()
 
 int GetCurrentMapChipDataYNum()
 {
-	int num;
+	int num = 0;
 
 	switch (GetNowScene())
 	{

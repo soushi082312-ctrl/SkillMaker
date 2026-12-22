@@ -26,6 +26,7 @@ struct GrassRatData
 	int attack;
 	int hpTimer;
 	VECTOR pos;
+	VECTOR prevPos;
 	VECTOR move;
 	AnimationData animation[GRASSRAT_ANIM_MAX];
 	GrassRatAnimationType grassratAnim;
@@ -40,11 +41,12 @@ void UpdateGrassRat();
 void DrawGrassRat();
 void FinGrassRat();
 
-GrassRatData GetGrassRat();
+void CreateGrassRat(VECTOR pos);
+GrassRatData* GetGrassRat();
 
-void GrassRatHitNormalBlockX(MapChipData mapChipData);
-void GrassRatHitNormalBlockY(MapChipData mapChipData);
+void GrassRatHitNormalBlockX(MapChipData mapChipData, GrassRatData* grassrat);
+void GrassRatHitNormalBlockY(MapChipData mapChipData, GrassRatData* grassrat);
 
-void GrassRatHitAttackDamage();
+void GrassRatHitAttackDamage(GrassRatData* grassrat);
 
 void GrassRatHitAttack(AttackData* attack);

@@ -3,6 +3,8 @@
 #include "../GameSetting/GameSetting.h"
 #include "MapParameter.h"
 #include "Block.h"
+#include "../Enemy/Slime/Slime.h"
+#include "../Enemy/GrassRat/GrassRat.h"
 
 MapChipData g_MapChip[MAP_CHIP_Y_NUM][MAP_CHIP_X_NUM] = { 0 };
 
@@ -31,10 +33,31 @@ void CreateMap()
                 (MapChipType)g_MapChip[i][j].mapChip;
 
             if (type == MAP_CHIP_NONE) continue;
-
-
+			
 			VECTOR pos = VGet(j * MAP_CHIP_WIDTH, i * MAP_CHIP_HEIGHT, 0.0f);
-            g_MapChip[i][j].data = CreateBlock(type, pos);          
+
+			switch (type)
+			{
+			case NORMAL_BLOCK_C:
+			case NORMAL_BLOCK_L:
+			case NORMAL_BLOCK_R:
+			case INVISIBLE_BLOCK:
+			case NEXT_STAGE:
+			case INVISIBLE_ENEMY_WALL:
+			case WOODEN_BLOCK:
+				g_MapChip[i][j].data = CreateBlock(type, pos);
+				break;
+			case ENEMY_SLIME:
+			/*case ENEMY_GRASSRAT:*/
+				CreateSlime(pos);
+				break;
+			case ENEMY_GRASSRAT:
+				CreateGrassRat(pos);
+				break;
+			}
+
+			          
+
         }
     }
 }

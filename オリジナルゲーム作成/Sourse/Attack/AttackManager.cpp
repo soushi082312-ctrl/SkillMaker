@@ -6,7 +6,7 @@
 #include "../Camera/Camera.h"
 #include "../TestMap/Block.h"
 
-#define ATTACK_MAX (1)
+#define ATTACK_MAX (100)
 
 AttackData g_AttackData[ATTACK_MAX] = {0};
 
@@ -29,6 +29,20 @@ void StepAttack()
 	
 void UpdateAttack()
 {
+	AttackData* attack = g_AttackData;
+	for (int i = 0; i < ATTACK_MAX; i++, attack++)
+	{
+		if (attack->active)
+		{			
+			attack->timer = attack->timer - 1;
+			
+			if (attack->timer <= 0)
+			{
+				attack->active = false;
+			}
+		}
+	}
+
 }
 
 void DrawAttack()
@@ -62,27 +76,29 @@ void RequestAttack(int timer, VECTOR pos, int width, int height)
 
 void CheckAttackSlimeCollision()
 {
-	SlimeData slime = GetSlime();
-	int slimeX = (int)(slime.pos.x / MAP_CHIP_WIDTH);
-	int slimeY = (int)((slime.pos.y + SLIME_HEIGHT) / MAP_CHIP_HEIGHT);
-
-	AttackData* attack = g_AttackData;
-	for (int i = 0; i < ATTACK_MAX; i++, attack++)
+	SlimeData* slime = GetSlime();
+	for (int i = 0; i < SLIME_MAX; i++, slime++)
 	{
-		if (attack->active)
-		{
-			SlimeHitAttack(attack);
-		}
-	}
+		int slimeX = (int)(slime->pos.x / MAP_CHIP_WIDTH);
+		int slimeY = (int)((slime->pos.y + SLIME_HEIGHT) / MAP_CHIP_HEIGHT);
 
-	
+		AttackData* attack = g_AttackData;
+		for (int i = 0; i < ATTACK_MAX; i++, attack++)
+		{
+			if (attack->active)
+			{
+				SlimeHitAttack(attack);
+			}
+		}
+
+	}
 }
 
 void CheckAttackGrassRatCollision()
 {
-	GrassRatData grassrat = GetGrassRat();
-	int grassratX = (int)(grassrat.pos.x / MAP_CHIP_WIDTH);
-	int grassratY = (int)((grassrat.pos.y + GRASSRAT_HEIGHT) / MAP_CHIP_HEIGHT);
+	GrassRatData* grassrat = GetGrassRat();
+	int grassratX = (int)(grassrat->pos.x / MAP_CHIP_WIDTH);
+	int grassratY = (int)((grassrat->pos.y + GRASSRAT_HEIGHT) / MAP_CHIP_HEIGHT);
 
 	AttackData* attack = g_AttackData;
 	for (int i = 0; i < ATTACK_MAX; i++, attack++)
