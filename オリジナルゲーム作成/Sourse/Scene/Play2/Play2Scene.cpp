@@ -48,12 +48,28 @@ void StartPlay2Scene()
 
 void StepPlay2Scene()
 {
+	StepBackGround();
 
+	StepPlayer();
+
+	StepEnemy();
+
+	StepSkill();
+
+	StepCamera();
 }
 
 void UpdatePlay2Scene()
 {
+	UpdateBackGround();
 
+	UpdatePlayer();
+
+	UpdateEnemy();
+
+	UpdateSkill();
+
+	CheckCollision();
 }
 
 void DrawPlay2Scene()

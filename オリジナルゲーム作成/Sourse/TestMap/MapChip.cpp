@@ -48,10 +48,8 @@ void CreateMap()
 				g_MapChip[i][j].data = CreateBlock(type, pos);
 				break;
 			case ENEMY_SLIME:
-			/*case ENEMY_GRASSRAT:*/
-				CreateSlime(pos);
-				break;
 			case ENEMY_GRASSRAT:
+				CreateSlime(pos);
 				CreateGrassRat(pos);
 				break;
 			}
