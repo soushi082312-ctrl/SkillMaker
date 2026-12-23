@@ -83,7 +83,7 @@ void StepGrassRat()
 	{
 		if (!grassrat->active)
 		{
-			return;
+			continue;
 		}
 
 		if (grassrat->isTurn)
@@ -110,6 +110,11 @@ void UpdateGrassRat()
 	GrassRatData* grassrat = g_GrassRatData;
 	for (int i = 0; i < GRASSRAT_MAX; i++, grassrat++)
 	{
+		if (!grassrat->active)
+		{
+			continue;
+		}
+
 		if (grassrat->move.y < 0.0f || grassrat->move.y > GRASSRAT_GRAVITY)
 		{
 			grassrat->isAir = true;
@@ -139,7 +144,7 @@ void DrawGrassRat()
 	GrassRatData* grassrat = g_GrassRatData;
 	for (int i = 0; i < GRASSRAT_MAX; i++, grassrat++)
 	{
-		if (!grassrat->active) return;
+		if (!grassrat->active) continue;
 
 		CameraData camera = GetCamera();
 

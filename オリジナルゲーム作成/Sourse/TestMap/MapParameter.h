@@ -4,7 +4,9 @@
 #define BLOCK_MAX 1024
 #define MAP_CHIP_X_NUM (156)
 #define MAP_CHIP_Y_NUM (18)
-#define BOSS1_MAP_CHIP_X_NUM (26)
+#define MAP2_CHIP_X_NUM (156)
+#define MAP2_CHIP_Y_NUM (18)
+#define BOSS1_MAP_CHIP_X_NUM (41)
 #define BOSS1_MAP_CHIP_Y_NUM (18)
 #define MAP_CHIP_WIDTH (50.0f)
 #define MAP_CHIP_HEIGHT (50.0f)
