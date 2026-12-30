@@ -20,8 +20,6 @@ void LoadEnemy()
 void StartEnemy()
 {
 	StartSlime();
-
-	StartGrassRat();
 }
 
 void StepEnemy()

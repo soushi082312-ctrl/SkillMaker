@@ -140,6 +140,7 @@
     <ClCompile Include="Sourse\BackGround\BackGround.cpp" />
     <ClCompile Include="Sourse\Camera\Camera.cpp" />
     <ClCompile Include="Sourse\Collision\Collision.cpp" />
+    <ClCompile Include="Sourse\Enemy\Boss1\Boss1.cpp" />
     <ClCompile Include="Sourse\Enemy\EnemyManager.cpp" />
     <ClCompile Include="Sourse\Enemy\GrassRat\GrassRat.cpp" />
     <ClCompile Include="Sourse\Enemy\Slime\Slime.cpp" />
@@ -147,7 +148,7 @@
     <ClCompile Include="Sourse\Input\Input.cpp" />
     <ClCompile Include="Sourse\Main.cpp" />
     <ClCompile Include="Sourse\Player\Player.cpp" />
-    <ClCompile Include="Sourse\Scene\BOSS1\BOSS1.cpp" />
+    <ClCompile Include="Sourse\Scene\Boss1\Boss1Scene.cpp" />
     <ClCompile Include="Sourse\Scene\GameOvera\GameOveraScene.cpp" />
     <ClCompile Include="Sourse\Scene\Next\NextScene.cpp" />
     <ClCompile Include="Sourse\Scene\Play2\Play2Scene.cpp" />
@@ -167,6 +168,7 @@
     <ClInclude Include="Sourse\BackGround\BackGround.h" />
     <ClInclude Include="Sourse\Camera\Camera.h" />
     <ClInclude Include="Sourse\Collision\Collision.h" />
+    <ClInclude Include="Sourse\Enemy\Boss1\Boss1.h" />
     <ClInclude Include="Sourse\Enemy\EnemyManager.h" />
     <ClInclude Include="Sourse\Enemy\GrassRat\GrassRat.h" />
     <ClInclude Include="Sourse\Enemy\Slime\Slime.h" />
@@ -174,7 +176,7 @@
     <ClInclude Include="Sourse\GameSetting\GameSetting.h" />
     <ClInclude Include="Sourse\Input\Input.h" />
     <ClInclude Include="Sourse\Player\Player.h" />
-    <ClInclude Include="Sourse\Scene\BOSS1\BOSS1.h" />
+    <ClInclude Include="Sourse\Scene\Boss1\Boss1Scene.h" />
     <ClInclude Include="Sourse\Scene\GameOvera\GameOveraScene.h" />
     <ClInclude Include="Sourse\Scene\Next\NextScene.h" />
     <ClInclude Include="Sourse\Scene\Play2\Play2Scene.h" />

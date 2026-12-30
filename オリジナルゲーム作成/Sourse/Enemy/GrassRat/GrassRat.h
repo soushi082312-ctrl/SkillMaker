@@ -35,7 +35,6 @@ struct GrassRatData
 
 void InitGrassRat();
 void LoadGrassRat();
-void StartGrassRat();
 void StepGrassRat();
 void UpdateGrassRat();
 void DrawGrassRat();

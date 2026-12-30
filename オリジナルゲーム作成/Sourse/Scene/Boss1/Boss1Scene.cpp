@@ -1,6 +1,6 @@
-ï»¿#include "DxLib.h"
+#include "DxLib.h"
 #include "../../Scene/SceneManager.h"
-#include "BOSS1.h"
+#include "Boss1Scene.h"
 #include "../../TestMap/MapManager.h"
 #include "../../Player/Player.h"
 #include "../../BackGround/BackGround.h"
@@ -28,7 +28,7 @@ void InitBoss1Scene()
 
 void LoadBoss1Scene()
 {
-	LoadBackGround("Data/Map/èƒŒæ™¯_å¹³åŽŸ.png", BACK_GROUND_LAYER_1);
+	LoadBackGround("Data/Map/”wŒi_•½Œ´.png", BACK_GROUND_LAYER_1);
 
 	LoadPlayer();
 

@@ -1,6 +1,8 @@
 ﻿#include "SceneManager.h"
 #include "Play/PlayScene.h"
-#include "BOSS1/BOSS1.h"
+#include "Play2/Play2Scene.h"
+#include "Boss1/Boss1Scene.h"
+#include "Next/NextScene.h"
 #include "GameOvera/GameOveraScene.h"
 
 Scene g_NowScene = SCENE_PLAY;
@@ -72,6 +74,14 @@ void InitScene()
 	case SCENE_BOSS1:
 		InitBoss1Scene();
 		break;
+
+	case SCENE_NEXT:
+		InitNextScene();
+		break;
+
+	case SCENE_PLAY2:
+		InitPlay2Scene();
+		break;
 	
 	case SCENE_GAME_OVER:
 		InitGameOverScene();
@@ -90,6 +100,14 @@ void LoadScene()
 	case SCENE_BOSS1:
 		LoadBoss1Scene();
 		break;
+
+	case SCENE_NEXT:
+		LoadNextScene();
+		break;
+
+	case SCENE_PLAY2:
+		LoadPlay2Scene();
+		break;
 	
 	case SCENE_GAME_OVER:
 		LoadGameOverScene();
@@ -107,6 +125,13 @@ void StartScene()
 
 	case SCENE_BOSS1:
 		StartBoss1Scene();
+
+	case SCENE_NEXT:
+		StartNextScene();
+
+	case SCENE_PLAY2:
+		StartPlay2Scene();
+		break;
 	
 	case SCENE_GAME_OVER:
 		StartGameOverScene();
@@ -124,6 +149,15 @@ void StepScene()
 
 	case SCENE_BOSS1:
 		StepBoss1Scene();
+		break;
+
+	case SCENE_NEXT:
+		StepNextScene();
+		break;
+
+	case SCENE_PLAY2:
+		StepPlay2Scene();
+		break;
 	
 	case SCENE_GAME_OVER:
 		StepGameOverScene();
@@ -141,6 +175,14 @@ void UpdateScene()
 
 	case SCENE_BOSS1:
 		UpdateBoss1Scene();
+		break;
+
+	case SCENE_NEXT:
+		UpdateNextScene();
+		break;
+
+	case SCENE_PLAY2:
+		UpdatePlay2Scene();
 		break;
 	
 	case SCENE_GAME_OVER:
@@ -160,6 +202,14 @@ void DrawScene()
 	case SCENE_BOSS1:
 		DrawBoss1Scene();
 		break;
+
+	case SCENE_NEXT:
+		DrawNextScene();
+		break;
+
+	case SCENE_PLAY2:
+		DrawPlay2Scene();
+		break;
 	
 	case SCENE_GAME_OVER:
 		DrawGameOverScene();
@@ -177,6 +227,14 @@ void FinScene()
 
 	case SCENE_BOSS1:
 		FinBoss1Scene();
+		break;
+
+	case SCENE_NEXT:
+		FinNextScene();
+		break;
+
+	case SCENE_PLAY2:
+		FinPlay2Scene();
 		break;
 	
 	case SCENE_GAME_OVER:

@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 void InitBoss1Scene();
 void LoadBoss1Scene();
